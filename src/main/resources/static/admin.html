@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management - BuildSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* ===============================
+   GLOBAL STYLES
+================================= */
+        :root {
+            --primary-blue: #1359f3;
+            --gradient-blue: linear-gradient(135deg, #667eea 0%, #1359f3 100%);
+            --dark-blue: #031230;
+            --light-gray: #f8f9fa;
+            --text-gray: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            min-height: 100vh;
+        }
+
+        /* ===============================
+           NAVBAR
+        ================================= */
+        .navbar {
+            background: var(--gradient-blue);
+            padding: 0.75rem 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: #fff;
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+        }
+
+        /* User Dropdown */
+        .nav-item.dropdown .nav-link {
+            color: #fff;
+        }
+
+        .nav-item.dropdown .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        /* ===============================
+           VALIDATION STYLES
+        ================================= */
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+
+        .form-control.is-valid {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
+
+        .form-select.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+
+        .form-select.is-valid {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
+
+        .invalid-feedback {
+            display: block;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: #dc3545;
+        }
+
+        /* ===============================
+           PAGE HEADER
+        ================================= */
+        h2 {
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===============================
+           ADMIN SUMMARY CARD
+        ================================= */
+        .admin-summary {
+            background: var(--gradient-blue);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(19, 89, 243, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .admin-summary:hover {
+            transform: translateY(-3px);
+        }
+
+        .admin-summary h4 {
+            font-weight: 600;
+        }
+
+        .admin-summary h2 {
+            font-weight: 700;
+        }
+
+        /* ===============================
+           TAB NAVIGATION
+        ================================= */
+        .nav-pills .nav-link {
+            border-radius: 25px;
+            font-weight: 500;
+            color: var(--primary-blue);
+            border: 1px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .nav-pills .nav-link:hover {
+            background: rgba(19, 89, 243, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background: var(--gradient-blue);
+            color: white !important;
+            box-shadow: 0 3px 6px rgba(19, 89, 243, 0.3);
+        }
+
+        /* ===============================
+           CARDS
+        ================================= */
+        .enhanced-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .enhanced-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+        }
+
+        /* ===============================
+           TABLES
+        ================================= */
+        .table-hover tbody tr:hover {
+            background-color: rgba(19, 89, 243, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .table-dark {
+            background: var(--primary-blue) !important;
+        }
+
+        /* ===============================
+           BUTTONS
+        ================================= */
+        .btn-primary {
+            background: var(--gradient-blue);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #0f4ecf;
+        }
+
+        .btn-success, .btn-secondary {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-success:hover {
+            background-color: #198754cc;
+        }
+
+        /* ===============================
+           FOOTER
+        ================================= */
+        footer {
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+        }
+
+        /* ===============================
+           RESPONSIVE TWEAKS
+        ================================= */
+        @media (max-width: 768px) {
+            .navbar-nav .nav-link {
+                text-align: center;
+                margin: 5px 0;
+            }
+
+            .admin-summary h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-building"></i> BuildSmart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">Projects</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">Finance</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="admin.html">Admin</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="employees.html">HR</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="site-manager.html">Site</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="user-management.html">Users</a>
+                        </li>
+                    </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="userDropdown">
+                            <i class="bi bi-person-circle"></i> <span id="userName">Loading...</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2><i class="bi bi-gear-fill me-2"></i>Admin Management</h2>
+            </div>
+        </div>
+
+        <!-- Admin Summary Card -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card admin-summary">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Admin Coordinator - Complete System Management</h4>
+                        <div class="row">
+                            <div class="col-md-4 text-center">
+                                <h6 class="mb-1">Materials</h6>
+                                <h2 class="mb-0" id="materialsCount">0</h2>
+                                <small>Total materials tracked</small>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h6 class="mb-1">Deliveries</h6>
+                                <h2 class="mb-0" id="deliveriesCount">0</h2>
+                                <small>Active deliveries</small>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <h6 class="mb-1">Safety Records</h6>
+                                <h2 class="mb-0" id="safetyCount">0</h2>
+                                <small>Safety incidents tracked</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <ul class="nav nav-pills" id="adminTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="materials-tab" data-bs-toggle="pill" data-bs-target="#materials" type="button" role="tab">
+                            <i class="bi bi-box-seam me-2"></i>Materials
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="deliveries-tab" data-bs-toggle="pill" data-bs-target="#deliveries" type="button" role="tab">
+                            <i class="bi bi-truck me-2"></i>Deliveries
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="safety-tab" data-bs-toggle="pill" data-bs-target="#safety" type="button" role="tab">
+                            <i class="bi bi-shield-check me-2"></i>Safety
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="adminTabsContent">
+
+            <!-- MATERIALS SECTION -->
+            <div class="tab-pane fade show active" id="materials" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card enhanced-card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0"><i class="bi bi-box-seam me-2"></i>Materials Management</h5>
+                                    <button class="btn btn-primary" onclick="showMaterialAddForm()">
+                                        <i class="bi bi-plus-circle me-2"></i>Add New Material
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Materials Add Form -->
+                                <div class="card mb-4" id="materialsAddForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add Material</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="materialName" class="form-label">Material Name</label>
+                                                <input type="text" class="form-control" id="materialName" placeholder="Enter material name">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="materialCategory" class="form-label">Category</label>
+                                                <input type="text" class="form-control" id="materialCategory" placeholder="Enter category">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialQuantity" class="form-label">Quantity</label>
+                                                <input type="number" class="form-control" id="materialQuantity" placeholder="Enter quantity">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialUnit" class="form-label">Unit</label>
+                                                <input type="text" class="form-control" id="materialUnit" placeholder="e.g., kg, pieces">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialSupplier" class="form-label">Supplier</label>
+                                                <input type="text" class="form-control" id="materialSupplier" placeholder="Enter supplier name">
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success" onclick="addMaterial()">
+                                                <i class="bi bi-check-circle me-2"></i>Add Material
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelMaterialAdd()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Materials Edit Form -->
+                                <div class="card mb-4" id="materialsEditForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Material</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <input type="hidden" id="materialEditId">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="materialEditName" class="form-label">Material Name</label>
+                                                <input type="text" class="form-control" id="materialEditName" placeholder="Enter material name">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="materialEditCategory" class="form-label">Category</label>
+                                                <input type="text" class="form-control" id="materialEditCategory" placeholder="Enter category">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialEditQuantity" class="form-label">Quantity</label>
+                                                <input type="number" class="form-control" id="materialEditQuantity" placeholder="Enter quantity">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialEditUnit" class="form-label">Unit</label>
+                                                <input type="text" class="form-control" id="materialEditUnit" placeholder="e.g., kg, pieces">
+                                            </div>
+                                            <div class="col-md-4 mb-3">
+                                                <label for="materialEditSupplier" class="form-label">Supplier</label>
+                                                <input type="text" class="form-control" id="materialEditSupplier" placeholder="Enter supplier name">
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-primary" onclick="updateMaterial()">
+                                                <i class="bi bi-check-circle me-2"></i>Update Material
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelMaterialEdit()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Materials Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Name</th>
+                                                <th>Category</th>
+                                                <th>Quantity</th>
+                                                <th>Unit</th>
+                                                <th>Supplier</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="materialsTable">
+                                            <tr>
+                                                <td colspan="7" class="text-center text-muted">Loading materials...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DELIVERIES SECTION -->
+            <div class="tab-pane fade" id="deliveries" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card enhanced-card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0"><i class="bi bi-truck me-2"></i>Deliveries Management</h5>
+                                    <button class="btn btn-primary" onclick="showDeliveryAddForm()">
+                                        <i class="bi bi-plus-circle me-2"></i>Add New Delivery
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Deliveries Add Form -->
+                                <div class="card mb-4" id="deliveriesAddForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add Delivery</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryItem" class="form-label">Item Name</label>
+                                                <input type="text" class="form-control" id="deliveryItem" placeholder="Enter item name">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryQty" class="form-label">Quantity</label>
+                                                <input type="number" class="form-control" id="deliveryQty" placeholder="Enter quantity" min="1">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryDate" class="form-label">Delivery Date</label>
+                                                <input type="date" class="form-control" id="deliveryDate">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryStatus" class="form-label">Status</label>
+                                                <select class="form-select" id="deliveryStatus">
+                                                    <option value="">Select Status</option>
+                                                    <option value="Pending">Pending</option>
+                                                    <option value="In Transit">In Transit</option>
+                                                    <option value="Delivered">Delivered</option>
+                                                    <option value="Cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success" onclick="addDelivery()">
+                                                <i class="bi bi-check-circle me-2"></i>Add Delivery
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelDeliveryAdd()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Deliveries Edit Form -->
+                                <div class="card mb-4" id="deliveriesEditForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Delivery</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <input type="hidden" id="deliveryEditId">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryEditItem" class="form-label">Item Name</label>
+                                                <input type="text" class="form-control" id="deliveryEditItem" placeholder="Enter item name">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryEditQty" class="form-label">Quantity</label>
+                                                <input type="number" class="form-control" id="deliveryEditQty" placeholder="Enter quantity" min="1">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryEditDate" class="form-label">Delivery Date</label>
+                                                <input type="date" class="form-control" id="deliveryEditDate">
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="deliveryEditStatus" class="form-label">Status</label>
+                                                <select class="form-select" id="deliveryEditStatus">
+                                                    <option value="Pending">Pending</option>
+                                                    <option value="In Transit">In Transit</option>
+                                                    <option value="Delivered">Delivered</option>
+                                                    <option value="Cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-primary" onclick="updateDelivery()">
+                                                <i class="bi bi-check-circle me-2"></i>Update Delivery
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelDeliveryEdit()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Deliveries Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Item</th>
+                                                <th>Quantity</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="deliveriesTable">
+                                            <tr>
+                                                <td colspan="6" class="text-center text-muted">Loading deliveries...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAFETY SECTION -->
+            <div class="tab-pane fade" id="safety" role="tabpanel">
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card enhanced-card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0"><i class="bi bi-shield-check me-2"></i>Safety Management</h5>
+                                    <button class="btn btn-primary" onclick="showSafetyAddForm()">
+                                        <i class="bi bi-plus-circle me-2"></i>Add New Safety Record
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Safety Add Form -->
+                                <div class="card mb-4" id="safetyAddForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add Safety Record</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyType" class="form-label">Type</label>
+                                                <select class="form-select" id="safetyType">
+                                                    <option value="">Select Type</option>
+                                                    <option value="Inspection">Inspection</option>
+                                                    <option value="Incident">Incident</option>
+                                                    <option value="Training">Training</option>
+                                                    <option value="Audit">Audit</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyDate" class="form-label">Date</label>
+                                                <input type="date" class="form-control" id="safetyDate">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyStatus" class="form-label">Status</label>
+                                                <select class="form-select" id="safetyStatus">
+                                                    <option value="">Select Status</option>
+                                                    <option value="Open">Open</option>
+                                                    <option value="In Progress">In Progress</option>
+                                                    <option value="Closed">Closed</option>
+                                                    <option value="Resolved">Resolved</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyEmployeeId" class="form-label">Employee (Optional)</label>
+                                                <select class="form-select" id="safetyEmployeeId">
+                                                    <option value="">Loading employees...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="safetyDescription" class="form-label">Description</label>
+                                            <textarea class="form-control" id="safetyDescription" placeholder="Enter description (minimum 10 characters)" rows="4"></textarea>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-success" onclick="addSafety()">
+                                                <i class="bi bi-check-circle me-2"></i>Add Safety Record
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelSafetyAdd()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Safety Edit Form -->
+                                <div class="card mb-4" id="safetyEditForm" style="display: none;">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Edit Safety Record</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <input type="hidden" id="safetyEditId">
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyEditType" class="form-label">Type</label>
+                                                <select class="form-select" id="safetyEditType">
+                                                    <option value="Inspection">Inspection</option>
+                                                    <option value="Incident">Incident</option>
+                                                    <option value="Training">Training</option>
+                                                    <option value="Audit">Audit</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyEditDate" class="form-label">Date</label>
+                                                <input type="date" class="form-control" id="safetyEditDate">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyEditStatus" class="form-label">Status</label>
+                                                <select class="form-select" id="safetyEditStatus">
+                                                    <option value="Open">Open</option>
+                                                    <option value="In Progress">In Progress</option>
+                                                    <option value="Closed">Closed</option>
+                                                    <option value="Resolved">Resolved</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6 mb-3">
+                                                <label for="safetyEditEmployeeId" class="form-label">Employee (Optional)</label>
+                                                <select class="form-select" id="safetyEditEmployeeId">
+                                                    <option value="">Loading employees...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="safetyEditDescription" class="form-label">Description</label>
+                                            <textarea class="form-control" id="safetyEditDescription" placeholder="Enter description (minimum 10 characters)" rows="4"></textarea>
+                                        </div>
+                                        <div class="d-flex gap-2">
+                                            <button class="btn btn-primary" onclick="updateSafety()">
+                                                <i class="bi bi-check-circle me-2"></i>Update Safety Record
+                                            </button>
+                                            <button class="btn btn-secondary" onclick="cancelSafetyEdit()">
+                                                <i class="bi bi-x-circle me-2"></i>Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Safety Table -->
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Type</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Employee ID</th>
+                                                <th>Employee Name</th>
+                                                <th>Description</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="safetyTable">
+                                            <tr>
+                                                <td colspan="8" class="text-center text-muted">Loading safety records...</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center text-muted py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 BuildSmart Construction Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="admin-script.js"></script>
+</body>
+</html>

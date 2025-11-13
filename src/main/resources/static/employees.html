@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Management - BuildSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        /* ===============================
+   GLOBAL STYLES
+================================= */
+        :root {
+            --primary-blue: #1359f3;
+            --gradient-blue: linear-gradient(135deg, #667eea 0%, #1359f3 100%);
+            --dark-blue: #031230;
+            --light-gray: #f8f9fa;
+            --text-gray: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            min-height: 100vh;
+        }
+
+        /* ===============================
+           NAVBAR
+        ================================= */
+        .navbar {
+            background: var(--gradient-blue);
+            padding: 0.75rem 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.6rem 1rem;
+            border-radius: 25px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: #fff;
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+        }
+
+        /* User Dropdown */
+        .nav-item.dropdown .nav-link {
+            color: #fff;
+        }
+
+        .nav-item.dropdown .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            font-weight: 500;
+            transition: 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        /* ===============================
+           PAGE HEADER
+        ================================= */
+        h2 {
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ===============================
+           ADMIN SUMMARY CARD
+        ================================= */
+        .admin-summary {
+            background: var(--gradient-blue);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 6px 12px rgba(19, 89, 243, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .admin-summary:hover {
+            transform: translateY(-3px);
+        }
+
+        .admin-summary h4 {
+            font-weight: 600;
+        }
+
+        .admin-summary h2 {
+            font-weight: 700;
+        }
+
+        /* ===============================
+           TAB NAVIGATION
+        ================================= */
+        .nav-pills .nav-link {
+            border-radius: 25px;
+            font-weight: 500;
+            color: var(--primary-blue);
+            border: 1px solid transparent;
+            transition: 0.3s ease;
+        }
+
+        .nav-pills .nav-link:hover {
+            background: rgba(19, 89, 243, 0.1);
+        }
+
+        .nav-pills .nav-link.active {
+            background: var(--gradient-blue);
+            color: white !important;
+            box-shadow: 0 3px 6px rgba(19, 89, 243, 0.3);
+        }
+
+        /* ===============================
+           CARDS
+        ================================= */
+        .enhanced-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .enhanced-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            background: #fff;
+            border-bottom: 2px solid #e9ecef;
+            font-weight: 600;
+        }
+
+        /* ===============================
+           TABLES
+        ================================= */
+        .table-hover tbody tr:hover {
+            background-color: rgba(19, 89, 243, 0.05);
+            transition: background-color 0.2s ease;
+        }
+
+        .table-dark {
+            background: var(--primary-blue) !important;
+        }
+
+        /* ===============================
+           BUTTONS
+        ================================= */
+        .btn-primary {
+            background: var(--gradient-blue);
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #0f4ecf;
+        }
+
+        .btn-success, .btn-secondary {
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .btn-success:hover {
+            background-color: #198754cc;
+        }
+
+        /* ===============================
+           FOOTER
+        ================================= */
+        footer {
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+        }
+
+        /* ===============================
+           RESPONSIVE TWEAKS
+        ================================= */
+        @media (max-width: 768px) {
+            .navbar-nav .nav-link {
+                text-align: center;
+                margin: 5px 0;
+            }
+
+            .admin-summary h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="admin.html">
+            <i class="bi bi-building"></i> BUILDSMART
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="projects.html">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="finance.html">Finance</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="admin.html">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="employees.html">HR</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="site-manager.html">Site</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="user-management.html">Users</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="userDropdown">
+                        <i class="bi bi-person-circle"></i> <span id="userName">Loading...</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-people me-2"></i>HR Management</h2>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                    <i class="bi bi-person-plus me-2"></i>Add New Employee
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Statistics -->
+    <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-people-fill text-primary" style="font-size: 2rem;"></i>
+                    <h3 class="text-primary mt-2" id="totalEmployees">0</h3>
+                    <p class="card-text">Total Employees</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-person-check-fill text-success" style="font-size: 2rem;"></i>
+                    <h3 class="text-success mt-2" id="activeEmployees">0</h3>
+                    <p class="card-text">Active Employees</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-person-plus-fill text-info" style="font-size: 2rem;"></i>
+                    <h3 class="text-info mt-2" id="newThisMonth">0</h3>
+                    <p class="card-text">New This Month</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-3">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <i class="bi bi-briefcase-fill text-warning" style="font-size: 2rem;"></i>
+                    <h3 class="text-warning mt-2" id="totalJobRoles">0</h3>
+                    <p class="card-text">Job Roles</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employees Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Employee Directory</h5>
+                        <div class="d-flex gap-2">
+                            <div class="d-flex gap-2">
+                                <input type="text" id="searchInput" class="form-control form-control-sm" placeholder="Search by name" style="width: 200px;">
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="performSearch()">
+                                    <i class="bi bi-search"></i> Search
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearSearch()">
+                                    <i class="bi bi-x-circle"></i> Clear
+                                </button>
+                            </div>
+
+                            <select id="roleFilter" class="form-select form-select-sm" style="width: 180px;" onchange="performSearch()">
+                                <option value="">All Roles</option>
+                                <option value="Project Manager">Project Manager</option>
+                                <option value="Site Engineer">Site Engineer</option>
+                                <option value="Worker">Worker</option>
+                                <option value="Safety Officer">Safety Officer</option>
+                                <option value="HR Executive">HR Executive</option>
+                                <option value="Finance Assistant">Finance Assistant</option>
+                                <option value="Procurement Officer">Procurement Officer</option>
+                                <option value="Training Coordinator">Training Coordinator</option>
+                                <option value="Supervisor">Supervisor</option>
+                                <option value="Quality Inspector">Quality Inspector</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Full Name</th>
+                                <th>NIC Number</th>
+                                <th>Phone Number</th>
+                                <th>Job Role</th>
+                                <th>Department</th>
+                                <th>Hire Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="employeeTableBody">
+                            <!-- Employees loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Employee Modal -->
+<div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addEmployeeModalLabel">
+                    <i class="bi bi-person-plus me-2"></i>Register New Employee
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Form -->
+            <form id="employeeForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="fullName" class="form-label">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="employeeId" class="form-label">Employee ID</label>
+                            <input type="text" class="form-control" id="employeeId" name="employeeId" placeholder="Auto-generated if left empty">
+                            <div class="form-text">Leave empty for auto-generation</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="nicNumber" class="form-label">NIC Number <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="nicNumber" name="nicNumber" placeholder="123456789V" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="phoneNumber" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" 
+                                   placeholder="0771234567" pattern="[0-9]{10}" maxlength="10" required>
+                            <div class="invalid-feedback">
+                                Phone number must be exactly 10 digits (e.g., 0771234567)
+                            </div>
+                            <div class="form-text">Enter 10 digits without spaces or special characters</div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="employee@buildsmart.com">
+                            <div class="invalid-feedback">
+                                Please enter a valid email address (e.g., user@example.com)
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="emergencyContact" class="form-label">Emergency Contact <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="emergencyContact" name="emergencyContact" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Address <span class="text-danger">*</span></label>
+                        <textarea class="form-control" id="address" name="address" rows="2" required></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="hireDate" class="form-label">Hire Date <span class="text-danger">*</span></label>
+                            <input type="date" class="form-control" id="hireDate" name="hireDate" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="jobRole" class="form-label">Job Role <span class="text-danger">*</span></label>
+                            <select class="form-select" id="jobRole" name="jobRole" required>
+                                <option value="">Select Job Role</option>
+                                <option value="Project Manager">Project Manager</option>
+                                <option value="Site Engineer">Site Engineer</option>
+                                <option value="Safety Officer">Safety Officer</option>
+                                <option value="HR Executive">HR Executive</option>
+                                <option value="Finance Assistant">Finance Assistant</option>
+                                <option value="Procurement Officer">Procurement Officer</option>
+                                <option value="Training Coordinator">Training Coordinator</option>
+                                <option value="Worker">Worker</option>
+                                <option value="Supervisor">Supervisor</option>
+                                <option value="Quality Inspector">Quality Inspector</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="department" class="form-label">Department <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="department" name="department" placeholder="e.g., Safety & Compliance" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="salary" class="form-label">Monthly Salary</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="salary" name="salary" step="0.01" placeholder="0.00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Additional Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-2"></i>Save Employee
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script>
+    // Load employee statistics from backend
+    async function loadStatistics() {
+        try {
+            const response = await fetch("http://localhost:8080/employees/statistics");
+            const stats = await response.json();
+
+            // Update statistics display
+            document.getElementById("totalEmployees").textContent = stats.totalEmployees;
+            document.getElementById("activeEmployees").textContent = stats.activeEmployees;
+            document.getElementById("newThisMonth").textContent = stats.newThisMonth;
+            document.getElementById("totalJobRoles").textContent = stats.totalJobRoles;
+        } catch (err) {
+            console.error("Error loading statistics:", err);
+        }
+    }
+
+    // Load employees from backend
+    async function loadEmployees() {
+        try {
+            const response = await fetch("http://localhost:8080/employees");
+            const employees = await response.json();
+            displayEmployees(employees);
+        } catch (err) {
+            console.error("Error loading employees:", err);
+        }
+    }
+
+    // Display employees in the table
+    function displayEmployees(employees) {
+        const tbody = document.getElementById("employeeTableBody");
+        tbody.innerHTML = "";
+
+        if (employees.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center text-muted">
+                        <i class="bi bi-search"></i> No employees found matching your criteria
+                    </td>
+                </tr>`;
+            return;
+        }
+
+        employees.forEach(emp => {
+            let row = `
+                    <tr>
+                        <td><span class="badge bg-primary">${emp.employeeId}</span></td>
+                        <td>${emp.fullName}</td>
+                        <td>${emp.nicNumber}</td>
+                        <td>${emp.phoneNumber}</td>
+                        <td><span class="badge bg-info">${emp.jobRole || ""}</span></td>
+                        <td>${emp.department || ""}</td>
+                        <td>${emp.hireDate}</td>
+                        <td><span class="badge ${emp.status === 'Inactive' ? 'bg-secondary' : 'bg-success'}">${emp.status || "Active"}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-warning" onclick="editEmployee(${emp.id})">
+                                <i class="bi bi-pencil-square"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteEmployee(${emp.id})">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </td>
+                    </tr>`;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // Delete employee
+    async function deleteEmployee(id) {
+        if (!confirm("Are you sure you want to delete this employee?")) return;
+
+        try {
+            const response = await fetch(`http://localhost:8080/employees/${id}`, { method: "DELETE" });
+            if (response.ok) {
+                alert("✅ Employee deleted successfully!");
+                loadEmployees();
+                loadStatistics(); // Refresh statistics after deletion
+            } else {
+                alert("❌ Error deleting employee.");
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("⚠️ Could not connect to server.");
+        }
+    }
+
+    // Edit employee
+    async function editEmployee(id) {
+        try {
+            const response = await fetch(`http://localhost:8080/employees/${id}`);
+            const emp = await response.json();
+
+            // Fill modal form with employee data
+            document.getElementById("fullName").value = emp.fullName;
+            document.getElementById("employeeId").value = emp.employeeId;
+            document.getElementById("nicNumber").value = emp.nicNumber;
+            document.getElementById("phoneNumber").value = emp.phoneNumber;
+            document.getElementById("email").value = emp.email || "";
+            document.getElementById("address").value = emp.address;
+            document.getElementById("hireDate").value = emp.hireDate;
+            document.getElementById("jobRole").value = emp.jobRole || "";
+            document.getElementById("department").value = emp.department || "";
+            document.getElementById("emergencyContact").value = emp.emergencyContact || "";
+            document.getElementById("salary").value = emp.salary || "";
+            document.getElementById("notes").value = emp.notes || "";
+
+            // Store editing ID
+            document.getElementById("employeeForm").setAttribute("data-edit-id", id);
+
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById("addEmployeeModal"));
+            modal.show();
+        } catch (error) {
+            console.error("Error fetching employee:", error);
+        }
+    }
+
+    // Handle form submit (Create or Update)
+    document.getElementById("employeeForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        
+        // Clear previous errors
+        clearAllErrors();
+
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData);
+        const editId = this.getAttribute("data-edit-id");
+
+        // Frontend validation
+        let hasErrors = false;
+
+        // Validate phone number
+        if (!validatePhoneNumber(data.phoneNumber)) {
+            showFieldError('phoneNumber', 'Phone number must be exactly 10 digits');
+            hasErrors = true;
+        }
+
+        // Validate email (if provided)
+        if (data.email && !validateEmail(data.email)) {
+            showFieldError('email', 'Please enter a valid email address');
+            hasErrors = true;
+        }
+
+        // Validate required fields
+        if (!data.fullName.trim()) {
+            showFieldError('fullName', 'Full name is required');
+            hasErrors = true;
+        }
+
+        // Employee ID is optional - will be auto-generated if empty
+
+        if (!data.nicNumber.trim()) {
+            showFieldError('nicNumber', 'NIC number is required');
+            hasErrors = true;
+        }
+
+        if (!data.address.trim()) {
+            showFieldError('address', 'Address is required');
+            hasErrors = true;
+        }
+
+        if (!data.hireDate) {
+            showFieldError('hireDate', 'Hire date is required');
+            hasErrors = true;
+        }
+
+        if (!data.jobRole) {
+            showFieldError('jobRole', 'Job role is required');
+            hasErrors = true;
+        }
+
+        if (!data.department.trim()) {
+            showFieldError('department', 'Department is required');
+            hasErrors = true;
+        }
+
+        if (!data.emergencyContact.trim()) {
+            showFieldError('emergencyContact', 'Emergency contact is required');
+            hasErrors = true;
+        }
+
+        if (hasErrors) {
+            alert("⚠️ Please fix the validation errors before submitting.");
+            return;
+        }
+
+        // Set default status
+        data.status = "Active";
+
+        let url = "http://localhost:8080/employees";
+        let method = "POST";
+
+        if (editId) { // update
+            url = `http://localhost:8080/employees/${editId}`;
+            method = "PUT";
+        }
+
+        console.log("Sending data:", data);
+        console.log("Data types:", {
+            fullName: typeof data.fullName,
+            employeeId: typeof data.employeeId,
+            nicNumber: typeof data.nicNumber,
+            phoneNumber: typeof data.phoneNumber,
+            email: typeof data.email,
+            address: typeof data.address,
+            hireDate: typeof data.hireDate,
+            jobRole: typeof data.jobRole,
+            department: typeof data.department,
+            emergencyContact: typeof data.emergencyContact,
+            salary: typeof data.salary,
+            notes: typeof data.notes,
+            status: typeof data.status
+        });
+        console.log("URL:", url);
+        console.log("Method:", method);
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            });
+
+            console.log("Response status:", response.status);
+            console.log("Response headers:", response.headers);
+
+            if (response.ok) {
+                alert(editId ? "✏️ Employee updated successfully!" : "✅ Employee added successfully!");
+                this.reset();
+                this.removeAttribute("data-edit-id");
+                clearAllErrors();
+                const modal = bootstrap.Modal.getInstance(document.getElementById("addEmployeeModal"));
+                modal.hide();
+                loadEmployees();
+                loadStatistics(); // Refresh statistics after create/update
+            } else {
+                // Handle validation errors from backend
+                let errorMessage = "Unknown error";
+                try {
+                    const errorData = await response.json();
+                    if (typeof errorData === 'string') {
+                        errorMessage = errorData;
+                    } else if (errorData.errors) {
+                        Object.keys(errorData.errors).forEach(field => {
+                            showFieldError(field, errorData.errors[field]);
+                        });
+                        alert("⚠️ Please fix the validation errors.");
+                        return;
+                    } else if (errorData.message) {
+                        errorMessage = errorData.message;
+                    }
+                } catch (e) {
+                    errorMessage = "Server error: " + response.status;
+                }
+                
+                // Check for specific error messages
+                if (errorMessage.includes("NIC number already exists")) {
+                    alert("❌ Error: This NIC number is already registered. Please use a different NIC number.");
+                } else if (errorMessage.includes("Employee ID already exists")) {
+                    alert("❌ Error: This Employee ID is already taken. Please use a different Employee ID.");
+                } else {
+                    alert("❌ Error saving employee: " + errorMessage);
+                }
+            }
+        } catch (error) {
+            console.error("Error:", error);
+            alert("⚠️ Could not connect to server. Please check your connection.");
+        }
+    });
+
+    async function performSearch() {
+        try {
+            const searchName = document.getElementById("searchInput").value.trim();
+            const selectedRole = document.getElementById("roleFilter").value;
+            
+            let url = "http://localhost:8080/employees/search?";
+            const params = new URLSearchParams();
+            
+            if (searchName) {
+                params.append("name", searchName);
+            }
+            if (selectedRole) {
+                params.append("role", selectedRole);
+            }
+            
+            url += params.toString();
+            
+            const response = await fetch(url);
+            const employees = await response.json();
+            displayEmployees(employees);
+            
+        } catch (err) {
+            console.error("Error searching employees:", err);
+            alert("⚠️ Error searching employees. Please try again.");
+        }
+    }
+
+    function clearSearch() {
+        document.getElementById("searchInput").value = "";
+        document.getElementById("roleFilter").value = "";
+        loadEmployees();
+    }
+
+    // Validation functions
+    function validatePhoneNumber(phoneNumber) {
+        const phoneRegex = /^[0-9]{10}$/;
+        return phoneRegex.test(phoneNumber);
+    }
+
+    function validateEmail(email) {
+        if (!email) return true; // Email is optional
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+
+    function showFieldError(fieldId, message) {
+        const field = document.getElementById(fieldId);
+        field.classList.add('is-invalid');
+        const feedback = field.nextElementSibling;
+        if (feedback && feedback.classList.contains('invalid-feedback')) {
+            feedback.textContent = message;
+        }
+    }
+
+    function clearFieldError(fieldId) {
+        const field = document.getElementById(fieldId);
+        field.classList.remove('is-invalid');
+        field.classList.add('is-valid');
+    }
+
+    function clearAllErrors() {
+        const fields = ['fullName', 'employeeId', 'nicNumber', 'phoneNumber', 'email', 'address', 'hireDate', 'jobRole', 'department', 'emergencyContact'];
+        fields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.classList.remove('is-invalid', 'is-valid');
+            }
+        });
+    }
+
+    // Real-time validation
+    document.addEventListener('DOMContentLoaded', function() {
+        const phoneInput = document.getElementById("phoneNumber");
+        if (phoneInput) {
+            phoneInput.addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                
+                if (e.target.value.length > 0) {
+                    if (validatePhoneNumber(e.target.value)) {
+                        clearFieldError('phoneNumber');
+                    } else {
+                        showFieldError('phoneNumber', 'Phone number must be exactly 10 digits');
+                    }
+                }
+            });
+        }
+
+        const emailInput = document.getElementById("email");
+        if (emailInput) {
+            emailInput.addEventListener('blur', function(e) {
+                if (e.target.value.length > 0) {
+                    if (validateEmail(e.target.value)) {
+                        clearFieldError('email');
+                    } else {
+                        showFieldError('email', 'Please enter a valid email address');
+                    }
+                }
+            });
+        }
+
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) {
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+    });
+
+    // Load employees and statistics when page is ready
+    window.onload = function() {
+        loadEmployees();
+        loadStatistics();
+        
+        // Show existing employees count
+        setTimeout(() => {
+            const employeeCount = document.querySelectorAll('#employeeTableBody tr').length;
+            if (employeeCount > 0) {
+                console.log(`Found ${employeeCount} existing employees in the system`);
+            }
+        }, 1000);
+    };
+
+</script>
+
+<!-- Footer -->
+<footer class="bg-light text-center text-muted py-3 mt-5">
+    <div class="container">
+        <p class="mb-0">&copy; 2024 BuildSmart Construction Management System. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>

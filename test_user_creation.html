@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test User Creation</title>
+</head>
+<body>
+    <h1>Test User Creation</h1>
+    <button onclick="testUserCreation()">Test Create User</button>
+    <div id="result"></div>
+
+    <script>
+        async function testUserCreation() {
+            const userData = {
+                username: 'testuser123',
+                fullName: 'Test User',
+                email: 'test@example.com',
+                password: 'testpass123',
+                roleId: 1,
+                active: true
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/api/admin/users', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const result = await response.text();
+                document.getElementById('result').innerHTML = `
+                    <h3>Response Status: ${response.status}</h3>
+                    <pre>${result}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <h3>Error:</h3>
+                    <pre>${error.message}</pre>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

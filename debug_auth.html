@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Authentication</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { margin: 5px; padding: 10px; background: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+        .form-group { margin: 10px 0; }
+        input { padding: 8px; margin: 5px; border: 1px solid #ccc; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <h1>Authentication Debug Tool</h1>
+    
+    <div class="debug-section info">
+        <h3>Step 1: Test Login</h3>
+        <div class="form-group">
+            <label>Username:</label>
+            <input type="text" id="username" value="finance" />
+        </div>
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password" value="123finance" />
+        </div>
+        <button onclick="testLogin()">Test Login</button>
+        <div id="login-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h3>Step 2: Test Profile API</h3>
+        <button onclick="testProfileAPI()">Test Profile API</button>
+        <div id="profile-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h3>Step 3: Test Common.js Functions</h3>
+        <button onclick="testCommonJS()">Test Common.js Functions</button>
+        <div id="common-result"></div>
+    </div>
+    
+    <div class="debug-section info">
+        <h3>Step 4: Browser Console Output</h3>
+        <div id="console-output"></div>
+    </div>
+    
+    <script>
+        // Capture console output
+        const originalLog = console.log;
+        const originalError = console.error;
+        const consoleOutput = document.getElementById('console-output');
+        
+        function addToConsoleOutput(message, type = 'log') {
+            const div = document.createElement('div');
+            div.style.margin = '2px 0';
+            div.style.padding = '5px';
+            div.style.backgroundColor = type === 'error' ? '#f8d7da' : '#f8f9fa';
+            div.style.borderRadius = '3px';
+            div.style.fontFamily = 'monospace';
+            div.style.fontSize = '12px';
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleOutput.appendChild(div);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsoleOutput(args.join(' '), 'log');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsoleOutput(args.join(' '), 'error');
+        };
+        
+        async function testLogin() {
+            const resultDiv = document.getElementById('login-result');
+            resultDiv.innerHTML = '<p>Testing login...</p>';
+            
+            try {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                console.log('Attempting login with:', username);
+                
+                const formData = new FormData();
+                formData.append('username', username);
+                formData.append('password', password);
+                
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include',
+                    redirect: 'manual'
+                });
+                
+                console.log('Login response status:', response.status);
+                console.log('Login response headers:', [...response.headers.entries()]);
+                
+                if (response.status === 302 || response.status === 0) {
+                    resultDiv.innerHTML = '<div class="success">✅ Login successful! Got redirect.</div>';
+                    resultDiv.className = 'debug-section success';
+                    
+                    // Test profile API after login
+                    setTimeout(() => testProfileAPI(), 1000);
+                } else if (response.status === 200) {
+                    const text = await response.text();
+                    if (text.includes('BuildSmart - Login')) {
+                        resultDiv.innerHTML = '<div class="error">❌ Login failed - redirected back to login page</div>';
+                        resultDiv.className = 'debug-section error';
+                    } else {
+                        resultDiv.innerHTML = '<div class="success">✅ Login successful!</div>';
+                        resultDiv.className = 'debug-section success';
+                        setTimeout(() => testProfileAPI(), 1000);
+                    }
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Login failed: ${response.status} ${response.statusText}</div>`;
+                    resultDiv.className = 'debug-section error';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Login error: ${error.message}</div>`;
+                resultDiv.className = 'debug-section error';
+                console.error('Login error:', error);
+            }
+        }
+        
+        async function testProfileAPI() {
+            const resultDiv = document.getElementById('profile-result');
+            resultDiv.innerHTML = '<p>Testing profile API...</p>';
+            
+            try {
+                console.log('Testing profile API...');
+                
+                const response = await fetch('/api/user/profile', {
+                    credentials: 'include',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Profile API response status:', response.status);
+                console.log('Profile API response headers:', [...response.headers.entries()]);
+                
+                if (response.ok) {
+                    const user = await response.json();
+                    console.log('Profile API response data:', user);
+                    
+                    resultDiv.innerHTML = `
+                        <div class="success">
+                            <h4>✅ Profile API working!</h4>
+                            <p><strong>Username:</strong> ${user.username}</p>
+                            <p><strong>Full Name:</strong> ${user.fullName}</p>
+                            <p><strong>Email:</strong> ${user.email}</p>
+                            <p><strong>Role:</strong> ${user.role?.name}</p>
+                            <p><strong>Active:</strong> ${user.active}</p>
+                        </div>
+                    `;
+                    resultDiv.className = 'debug-section success';
+                } else {
+                    const errorText = await response.text();
+                    console.error('Profile API error:', response.status, errorText);
+                    
+                    resultDiv.innerHTML = `
+                        <div class="error">
+                            ❌ Profile API failed: ${response.status} ${response.statusText}<br>
+                            <pre>${errorText}</pre>
+                        </div>
+                    `;
+                    resultDiv.className = 'debug-section error';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Profile API error: ${error.message}</div>`;
+                resultDiv.className = 'debug-section error';
+                console.error('Profile API error:', error);
+            }
+        }
+        
+        async function testCommonJS() {
+            const resultDiv = document.getElementById('common-result');
+            resultDiv.innerHTML = '<p>Testing common.js functions...</p>';
+            
+            try {
+                // Test if common.js functions are available
+                console.log('Testing common.js functions...');
+                
+                if (typeof checkAuthentication === 'function') {
+                    console.log('checkAuthentication function exists');
+                    const isAuth = await checkAuthentication();
+                    console.log('Authentication check result:', isAuth);
+                } else {
+                    console.log('checkAuthentication function not found');
+                }
+                
+                if (typeof loadUserProfile === 'function') {
+                    console.log('loadUserProfile function exists');
+                    const user = await loadUserProfile();
+                    console.log('loadUserProfile result:', user);
+                } else {
+                    console.log('loadUserProfile function not found');
+                }
+                
+                resultDiv.innerHTML = '<div class="success">✅ Common.js functions tested. Check console output for details.</div>';
+                resultDiv.className = 'debug-section success';
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Common.js test error: ${error.message}</div>`;
+                resultDiv.className = 'debug-section error';
+                console.error('Common.js test error:', error);
+            }
+        }
+        
+        // Load common.js
+        const script = document.createElement('script');
+        script.src = '/js/common.js';
+        script.onload = function() {
+            console.log('common.js loaded successfully');
+        };
+        script.onerror = function() {
+            console.error('Failed to load common.js');
+        };
+        document.head.appendChild(script);
+        
+        console.log('Debug page loaded');
+    </script>
+</body>
+</html>

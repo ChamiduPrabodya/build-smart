@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - BuildSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1359f3;
+            --gradient-blue: linear-gradient(135deg, #667eea 0%, #1359f3 100%);
+            --dark-blue: #031230;
+            --light-gray: #f8f9fa;
+            --text-gray: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            min-height: 100vh;
+        }
+
+        /* ===============================
+           NAVBAR
+        ================================= */
+        .navbar {
+            background: var(--gradient-blue);
+            padding: 0.75rem 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+        }
+
+        .navbar-nav .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff !important;
+        }
+
+        /* ===============================
+           MAIN CONTENT
+        ================================= */
+        .main-content {
+            padding: 2rem 0;
+            min-height: calc(100vh - 76px);
+        }
+
+        .page-header {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .breadcrumb {
+            background: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .breadcrumb-item {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .breadcrumb-item.active {
+            color: white;
+        }
+
+        /* ===============================
+           CARDS
+        ================================= */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background: var(--gradient-blue);
+            color: white;
+            border: none;
+            padding: 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        /* ===============================
+           PROFILE CARD
+        ================================= */
+        .profile-card {
+            text-align: center;
+            background: white;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-blue);
+            border: 4px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 15px rgba(19, 89, 243, 0.3);
+        }
+
+        .profile-avatar i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-role {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-username {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        /* ===============================
+           FORM ELEMENTS
+        ================================= */
+        .form-label {
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control-plaintext {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--gradient-blue);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(19, 89, 243, 0.3);
+        }
+
+        .btn-outline-primary {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        /* ===============================
+           STATUS BADGES
+        ================================= */
+        .status-badge {
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* ===============================
+           LOADING STATES
+        ================================= */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        /* ===============================
+           ALERTS
+        ================================= */
+        .alert {
+            border: none;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* ===============================
+           RESPONSIVE
+        ================================= */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .card-body {
+                padding: 1.5rem;
+            }
+            
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .profile-avatar i {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-building"></i> BuildSmart
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container-fluid">
+            <!-- Page Header -->
+            <div class="page-header">
+                <div class="container">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+
+                            <li class="breadcrumb-item active">Profile</li>
+                        </ol>
+                    </nav>
+                    <h1 class="page-title">
+                        <i class="bi bi-person-circle"></i>
+                        User Profile
+                    </h1>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4">
+                        <!-- Profile Card -->
+                        <div class="card profile-card">
+                            <div class="card-body">
+                                <div class="profile-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <h3 class="profile-name" id="profileFullName">
+                                    <span class="loading-spinner"></span> Loading...
+                                </h3>
+                                <div class="profile-role" id="profileRole">Loading...</div>
+                                <p class="profile-username" id="profileUsername">@Loading...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+                        <!-- Profile Details -->
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Profile Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <p class="form-control-plaintext" id="detailFullName">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Username</label>
+                                        <p class="form-control-plaintext" id="detailUsername">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <p class="form-control-plaintext" id="detailEmail">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number</label>
+                                        <p class="form-control-plaintext" id="detailPhone">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Role</label>
+                                        <p class="form-control-plaintext" id="detailRole">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Status</label>
+                                        <p class="form-control-plaintext" id="detailStatus">
+                                            <span class="loading-spinner"></span> Loading...
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Actions -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0"><i class="bi bi-gear me-2"></i>Account Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2 d-md-flex">
+                                    <button class="btn btn-outline-primary" onclick="editEmail()" id="editEmailBtn">
+                                        <i class="bi bi-envelope me-2"></i>Edit Email
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="editPhone()" id="editPhoneBtn">
+                                        <i class="bi bi-telephone me-2"></i>Edit Phone
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="changePassword()" id="changePasswordBtn">
+                                        <i class="bi bi-key me-2"></i>Change Password
+                                    </button>
+                                    <button class="btn btn-outline-danger" onclick="logout()" id="logoutBtn">
+                                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Email Modal -->
+    <div class="modal fade" id="editEmailModal" tabindex="-1" aria-labelledby="editEmailModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editEmailModalLabel"><i class="bi bi-envelope me-2"></i>Update Email</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editEmailForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="newEmail" class="form-label">New Email Address <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="newEmail" name="email" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="emailSubmitBtn">
+                            <i class="bi bi-save me-2"></i>Update Email
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Phone Modal -->
+    <div class="modal fade" id="editPhoneModal" tabindex="-1" aria-labelledby="editPhoneModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editPhoneModalLabel"><i class="bi bi-telephone me-2"></i>Update Phone Number</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editPhoneForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="newPhone" class="form-label">New Phone Number <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="newPhone" name="phone" required>
+                            <div class="form-text">Enter your phone number with country code if needed.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="phoneSubmitBtn">
+                            <i class="bi bi-save me-2"></i>Update Phone
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="changePasswordModalLabel"><i class="bi bi-key me-2"></i>Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="changePasswordForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Current Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="currentPassword" name="currentPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="newPassword" name="newPassword" required minlength="6">
+                            <div class="form-text">Password must be at least 6 characters long.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirm New Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required minlength="6">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="passwordSubmitBtn">
+                            <i class="bi bi-save me-2"></i>Change Password
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        let currentUser = null;
+
+        // Enhanced profile loading function
+        async function loadUserProfile() {
+            console.log('Loading user profile...');
+            
+            try {
+                // Make API call directly - let the server handle authentication
+                const response = await fetch(`${API_BASE}/api/user/profile`, {
+                    credentials: 'include',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                console.log('Profile API response:', response.status, response.statusText);
+                
+                if (!response.ok) {
+                    if (response.status === 401 || response.status === 403) {
+                        console.log('User not authenticated, redirecting to login');
+                        showAlert('Please log in to view your profile.', 'warning');
+                        setTimeout(() => {
+                            window.location.href = 'login.html';
+                        }, 2000);
+                        return;
+                    }
+                    
+                    const errorText = await response.text();
+                    throw new Error(`HTTP ${response.status}: ${errorText}`);
+                }
+                
+                const user = await response.json();
+                console.log('User profile loaded:', user);
+                
+                // Store user data
+                currentUser = user;
+                
+                // Update UI elements
+                updateProfileUI(user);
+                
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showErrorState(error);
+            }
+        }
+
+        // Update profile UI with user data
+        function updateProfileUI(user) {
+            // Update profile card
+            document.getElementById('profileFullName').textContent = user.fullName || 'N/A';
+            document.getElementById('profileRole').textContent = user.role?.name || 'N/A';
+            document.getElementById('profileUsername').textContent = '@' + (user.username || 'N/A');
+
+            // Update profile details
+            document.getElementById('detailFullName').textContent = user.fullName || 'N/A';
+            document.getElementById('detailUsername').textContent = user.username || 'N/A';
+            document.getElementById('detailEmail').textContent = user.email || 'N/A';
+            document.getElementById('detailPhone').textContent = user.phone || 'N/A';
+            document.getElementById('detailRole').textContent = user.role?.name || 'N/A';
+            
+            // Update status
+            const statusElement = document.getElementById('detailStatus');
+            if (user.active) {
+                statusElement.innerHTML = '<span class="status-badge status-active">Active</span>';
+            } else {
+                statusElement.innerHTML = '<span class="status-badge status-inactive">Inactive</span>';
+            }
+        }
+
+        // Show error state
+        function showErrorState(error) {
+            console.error('Showing error state:', error);
+            const errorMessage = error.message.includes('Failed to fetch') ? 
+                'Unable to connect to the server. Please check your connection and try again.' :
+                'Failed to load profile data. Please try again.';
+
+            // Update all loading elements to show error
+            const elements = [
+                'profileFullName', 'profileRole', 'profileUsername',
+                'detailFullName', 'detailUsername', 'detailEmail', 
+                'detailPhone', 'detailRole', 'detailStatus'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.innerHTML = '<span class="text-danger">Error loading data</span>';
+                }
+            });
+
+            // Use the showAlert function from common.js or create our own
+            if (typeof showAlert === 'function') {
+                showAlert(errorMessage, 'danger');
+            } else {
+                // Fallback alert
+                alert('Error: ' + errorMessage);
+            }
+        }
+
+        // Simple showAlert function
+        function showAlert(message, type) {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            
+            // Add to page
+            document.body.appendChild(alertDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.parentNode.removeChild(alertDiv);
+                }
+            }, 5000);
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                // Clear any stored user data
+                currentUser = null;
+                
+                // Redirect to logout endpoint
+                window.location.href = '/logout';
+            }
+        }
+
+        // Edit email function
+        function editEmail() {
+            if (!currentUser) {
+                showAlert('Please wait for profile to load', 'warning');
+                return;
+            }
+            document.getElementById('newEmail').value = currentUser.email || '';
+            const modal = new bootstrap.Modal(document.getElementById('editEmailModal'));
+            modal.show();
+        }
+
+        // Edit phone function
+        function editPhone() {
+            if (!currentUser) {
+                showAlert('Please wait for profile to load', 'warning');
+                return;
+            }
+            document.getElementById('newPhone').value = currentUser.phone || '';
+            const modal = new bootstrap.Modal(document.getElementById('editPhoneModal'));
+            modal.show();
+        }
+
+        // Change password function
+        function changePassword() {
+            document.getElementById('changePasswordForm').reset();
+            const modal = new bootstrap.Modal(document.getElementById('changePasswordModal'));
+            modal.show();
+        }
+
+        // Handle email update
+        document.getElementById('editEmailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('emailSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Updating...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(this);
+                const email = formData.get('email');
+                
+                const response = await fetch(`${API_BASE}/api/user/profile/email`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ email: email })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('Email updated successfully!', 'success');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editEmailModal'));
+                    modal.hide();
+                    await loadUserProfile(); // Reload profile
+                } else {
+                    showAlert(result.message || 'Failed to update email', 'danger');
+                }
+            } catch (error) {
+                console.error('Error updating email:', error);
+                showAlert('Failed to update email. Please try again.', 'danger');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Handle phone update
+        document.getElementById('editPhoneForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('phoneSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Updating...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(this);
+                const phone = formData.get('phone');
+                
+                const response = await fetch(`${API_BASE}/api/user/profile/phone`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({ phone: phone })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('Phone number updated successfully!', 'success');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('editPhoneModal'));
+                    modal.hide();
+                    await loadUserProfile(); // Reload profile
+                } else {
+                    showAlert(result.message || 'Failed to update phone number', 'danger');
+                }
+            } catch (error) {
+                console.error('Error updating phone number:', error);
+                showAlert('Failed to update phone number. Please try again.', 'danger');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Handle password change
+        document.getElementById('changePasswordForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('passwordSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading-spinner"></span> Updating...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData(this);
+                const currentPassword = formData.get('currentPassword');
+                const newPassword = formData.get('newPassword');
+                const confirmPassword = formData.get('confirmPassword');
+                
+                if (newPassword !== confirmPassword) {
+                    showAlert('New passwords do not match', 'danger');
+                    return;
+                }
+                
+                const response = await fetch(`${API_BASE}/api/user/profile/password`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        currentPassword: currentPassword,
+                        newPassword: newPassword,
+                        confirmPassword: confirmPassword
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showAlert('Password changed successfully!', 'success');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('changePasswordModal'));
+                    modal.hide();
+                    this.reset();
+                } else {
+                    showAlert(result.message || 'Failed to change password', 'danger');
+                }
+            } catch (error) {
+                console.error('Error changing password:', error);
+                showAlert('Failed to change password. Please try again.', 'danger');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Test server connection
+        async function testServerConnection() {
+            try {
+                console.log('Testing server connection...');
+                const response = await fetch(`${API_BASE}/api/user/profile`, {
+                    method: 'HEAD',
+                    credentials: 'include'
+                });
+                console.log('Server response:', response.status);
+                return response.status !== 0;
+            } catch (error) {
+                console.error('Server connection failed:', error);
+                return false;
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Profile page loaded, initializing...');
+            
+            // Load profile directly
+            setTimeout(() => {
+                console.log('Loading profile...');
+                loadUserProfile();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

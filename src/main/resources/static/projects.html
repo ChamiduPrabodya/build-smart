@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Management - BuildSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+    :root {
+    --primary-blue: #1359f3;
+    --gradient-blue: linear-gradient(135deg, #5b7dfc 0%, #1359f3 100%);
+    --dark-blue: #031230;
+    --light-gray: #f8f9fa;
+    --text-gray: #333;
+    --border-radius: 10px;
+    }
+
+    /* ===============================
+    GLOBAL
+    ================================= */
+    body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--light-gray);
+    color: var(--text-gray);
+    min-height: 100vh;
+    }
+
+    /* ===============================
+    NAVBAR
+    ================================= */
+    .navbar {
+    background: var(--gradient-blue);
+    padding: 0.7rem 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    }
+
+    .navbar-toggler {
+    border: none;
+    }
+
+    .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    transition: 0.3s ease;
+    padding: 0.55rem 0.9rem;
+    border-radius: 20px;
+    }
+
+    .navbar-nav .nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-nav .nav-link.active {
+    background: #fff;
+    color: var(--primary-blue) !important;
+    font-weight: 600;
+    }
+
+    /* ===============================
+    DROPDOWNS
+    ================================= */
+    .dropdown-menu {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .dropdown-item {
+    font-weight: 500;
+    transition: 0.2s;
+    }
+
+    .dropdown-item:hover {
+    background-color: var(--light-gray);
+    color: var(--primary-blue);
+    }
+
+    /* ===============================
+    PAGE HEADER
+    ================================= */
+    h2 {
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 1.2rem;
+    }
+
+    /* ===============================
+    CARDS (Profile & Info)
+    ================================= */
+    .profile-card {
+    border: none;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+    background-color: #fff;
+    }
+
+    .profile-card:hover {
+    transform: translateY(-3px);
+    }
+
+    .card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    font-weight: 600;
+    }
+
+    /* Avatar */
+    .profile-avatar {
+    width: 100px;
+    height: 100px;
+    background: #e9ecef;
+    }
+
+    /* ===============================
+    BUTTONS (Compact + Balanced)
+    ================================= */
+    .btn {
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    transition: all 0.2s ease;
+    }
+
+    /* Primary */
+    .btn-primary {
+    background: var(--primary-blue);
+    border: none;
+    color: #fff;
+    }
+
+    .btn-primary:hover {
+    background: #0f47cc;
+    }
+
+    /* Outline Buttons */
+    .btn-outline-primary,
+    .btn-outline-info,
+    .btn-outline-secondary,
+    .btn-outline-danger {
+    border-width: 1px;
+    font-weight: 500;
+    }
+
+    .btn-outline-primary {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    }
+
+    .btn-outline-primary:hover {
+    background: var(--primary-blue);
+    color: #fff;
+    }
+
+    .btn-outline-info {
+    border-color: #0dcaf0;
+    color: #0dcaf0;
+    }
+
+    .btn-outline-info:hover {
+    background: #0dcaf0;
+    color: #fff;
+    }
+
+    .btn-outline-secondary {
+    border-color: #6c757d;
+    color: #6c757d;
+    }
+
+    .btn-outline-secondary:hover {
+    background: #6c757d;
+    color: #fff;
+    }
+
+    .btn-outline-danger {
+    border-color: #dc3545;
+    color: #dc3545;
+    }
+
+    .btn-outline-danger:hover {
+    background: #dc3545;
+    color: #fff;
+    }
+
+    /* ===============================
+    TABLES
+    ================================= */
+    .table-hover tbody tr:hover {
+    background-color: rgba(19, 89, 243, 0.05);
+    transition: 0.2s;
+    }
+
+    /* ===============================
+    MODALS
+    ================================= */
+    .modal-content {
+    border-radius: var(--border-radius);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-header {
+    border-bottom: 1px solid #eee;
+    background: #f9fafc;
+    }
+
+    .modal-footer {
+    border-top: 1px solid #eee;
+    }
+
+    /* ===============================
+    FOOTER
+    ================================= */
+    footer {
+    border-top: 1px solid #e9ecef;
+    font-size: 0.9rem;
+    background-color: #fff;
+    color: #666;
+    }
+
+    /* ===============================
+    VALIDATION STYLES
+    ================================= */
+    .form-control.is-valid {
+        border-color: #198754;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='m2.3 6.73.9-.9 1.4 1.4 2.1-2.1.9.9-3 3-2.3-2.3z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.1875rem) center;
+        background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+    }
+    
+    .form-control.is-invalid {
+        border-color: #dc3545;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath d='m5.8 3.6.6.6.6-.6.6.6-.6.6.6.6-.6.6-.6-.6-.6.6-.6-.6.6-.6-.6-.6z'/%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right calc(0.375em + 0.1875rem) center;
+        background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+    }
+    
+    .invalid-feedback {
+        display: block;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 0.875em;
+        color: #dc3545;
+    }
+    
+    .valid-feedback {
+        display: block;
+        width: 100%;
+        margin-top: 0.25rem;
+        font-size: 0.875em;
+        color: #198754;
+    }
+
+    /* ===============================
+    RESPONSIVE
+    ================================= */
+    @media (max-width: 768px) {
+    .navbar-nav .nav-link {
+    text-align: center;
+    margin: 5px 0;
+    }
+
+    .profile-avatar {
+    width: 80px;
+    height: 80px;
+    }
+
+    .card-header h5 {
+    font-size: 1rem;
+    }
+    }
+    </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/finance.html"><i class="bi bi-building"></i> BuildSmart</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+                <li class="nav-item"><a class="nav-link" href="employees.html">HR</a></li>
+                <li class="nav-item"><a class="nav-link" href="site-manager.html">Site</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html">Users</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="userDropdown"><i class="bi bi-person-circle"></i> <span id="userName">Loading...</span></a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><hr class="dropdown-divider"/></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12 d-flex justify-content-between align-items-center mb-4">
+            <h2 class="page-title"><i class="bi bi-diagram-3 me-2"></i>Project Management</h2>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                <i class="bi bi-plus-circle me-2"></i>Add New Project
+            </button>
+        </div>
+    </div>
+
+    <!-- PROJECTS TABLE -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card enhanced-card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-list-ul me-2"></i>Active Projects</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                            <tr>
+                                <th>Project Name</th>
+                                <th>Location</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody id="projects-tbody"></tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD PROJECT MODAL -->
+<div class="modal fade" id="addProjectModal" tabindex="-1" aria-labelledby="addProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addProjectModalLabel"><i class="bi bi-plus-circle me-2"></i>Create New Project</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addProjectForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="projectName" class="form-label">Project Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="projectName" name="name" required maxlength="255" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="projectLocation" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="projectLocation" name="location" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="startDate" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="startDate" name="startDate" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="endDate" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="endDate" name="endDate" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="projectBudget" class="form-label">Project Budget</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="projectBudget" name="budget" step="0.01" min="0.01" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="projectStatus" class="form-label">Status</label>
+                            <select class="form-select" id="projectStatus" name="status">
+                                <option value="PLANNING">Planning</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="DELAYED">Delayed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="projectDescription" class="form-label">Project Description</label>
+                        <textarea class="form-control" id="projectDescription" name="description" rows="3" placeholder="Brief description…"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT PROJECT MODAL -->
+<div class="modal fade" id="editProjectModal" tabindex="-1" aria-labelledby="editProjectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editProjectModalLabel">
+                    <i class="bi bi-pencil-square me-2"></i>Edit Project
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editProjectForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editId" name="id" />
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="editName" class="form-label">Project Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editName" name="name" required maxlength="255" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="editLocation" class="form-label">Location</label>
+                            <input type="text" class="form-control" id="editLocation" name="location" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="editStartDate" class="form-label">Start Date</label>
+                            <input type="date" class="form-control" id="editStartDate" name="startDate" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="editEndDate" class="form-label">End Date</label>
+                            <input type="date" class="form-control" id="editEndDate" name="endDate" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="editBudget" class="form-label">Project Budget</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="editBudget" name="budget" step="0.01" min="0.01" />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="editStatus" class="form-label">Status</label>
+                            <select class="form-select" id="editStatus" name="status">
+                                <option value="PLANNING">Planning</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="COMPLETED">Completed</option>
+                                <option value="DELAYED">Delayed</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editDescription" class="form-label">Project Description</label>
+                        <textarea class="form-control" id="editDescription" name="description" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Update Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<footer class="bg-light text-center text-muted py-3 mt-5">
+    <div class="container">
+        <p class="mb-0">&copy; 2024 BuildSmart Construction Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script>
+    const apiBase = 'http://localhost:8080';
+
+    const formatDate = (iso) => {
+        if (!iso) return '';
+        try { return new Date(iso).toISOString().slice(0,10); } catch { return ''; }
+    };
+
+    const badgeForStatus = (status) => {
+        const s = (status || '').toUpperCase();
+        const map = { PLANNING:'warning', ACTIVE:'success', COMPLETED:'secondary', DELAYED:'danger', ONGOING:'success' };
+        return `<span class="badge bg-${map[s] || 'secondary'} status-badge">${s || '—'}</span>`;
+    };
+
+    async function loadProjects() {
+        const tbody = document.getElementById('projects-tbody');
+        if (!tbody) {
+            console.warn('Missing <tbody id="projects-tbody"> in the table.');
+            return;
+        }
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">Loading projects…</td></tr>';
+        try {
+            const res = await fetch(`${apiBase}/projects`, {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' },
+                cache: 'no-store' // avoid stale responses
+            });
+            if (!res.ok) throw new Error(`GET /projects -> ${res.status}`);
+            const body = await res.json();
+
+            // Support both array and { content: [...] } payloads
+            const projects = Array.isArray(body) ? body : (body.content ?? []);
+
+            if (!projects.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-4">No projects yet</td></tr>';
+                return;
+            }
+
+            // If you only want ACTIVE in this table, uncomment next line:
+            // const projectsToShow = projects.filter(p => (p.status || '').toUpperCase() === 'ACTIVE');
+            const projectsToShow = projects;
+
+            tbody.innerHTML = projectsToShow.map(p => `
+        <tr>
+          <td><strong>${p.name ?? '—'}</strong></td>
+          <td>${p.location ?? '—'}</td>
+          <td>${formatDate(p.startDate)}</td>
+          <td>${formatDate(p.endDate)}</td>
+          <td>${badgeForStatus(p.status)}</td>
+          <td>
+          <a href="project_details.html?id=${p.id}" class="btn btn-sm btn-outline-primary">
+    <i class="bi bi-eye me-1"></i>View
+  </a>
+  <button class="btn btn-sm btn-outline-secondary" onclick='openEdit(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
+    <i class="bi bi-pencil"></i>
+  </button>
+  <button class="btn btn-sm btn-outline-danger" onclick="deleteProject(${p.id})">
+    <i class="bi bi-trash"></i>
+  </button>
+</a>
+
+          </td>
+        </tr>
+      `).join('');
+        } catch (err) {
+            console.error(err);
+            tbody.innerHTML = '<tr><td colspan="6" class="text-danger py-4">Failed to load projects</td></tr>';
+        }
+    }
+
+    // Create project via API
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProjects();
+        
+        const form = document.getElementById('addProjectForm');
+        if (form) {
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(form).entries());
+                Object.keys(data).forEach(k => { if (data[k] === '') data[k] = null; });
+                if (data.budget != null) data.budget = Number(data.budget);
+
+                try {
+                    const res = await fetch(`${apiBase}/projects`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    if (!res.ok) {
+                        const text = await res.text();
+                        console.error('Create project failed:', res.status, text);
+                        alert(`Could not create project.\nStatus: ${res.status}\n${text}`);
+                        return;
+                    }
+                    form.reset();
+                    const modalEl = document.getElementById('addProjectModal');
+                    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+                    modal.hide();
+                    await loadProjects(); // refresh after POST
+                } catch (err) {
+                    console.error(err);
+                    alert('Could not create project. Please try again.');
+                }
+            });
+        }
+
+        // Initial load after DOM exists
+        loadProjects();
+    });
+    function openEdit(p) {
+        const modalEl = document.getElementById('editProjectModal');
+        document.getElementById('editId').value = p.id ?? '';
+        document.getElementById('editName').value = p.name ?? '';
+        document.getElementById('editLocation').value = p.location ?? '';
+        document.getElementById('editStartDate').value = (p.startDate ? new Date(p.startDate).toISOString().slice(0,10) : '');
+        document.getElementById('editEndDate').value = (p.endDate ? new Date(p.endDate).toISOString().slice(0,10) : '');
+        document.getElementById('editBudget').value = (p.budget ?? '');
+        document.getElementById('editStatus').value = (p.status ?? 'PLANNING');
+        document.getElementById('editDescription').value = p.description ?? '';
+
+        (bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl)).show();
+    }
+    window.openEdit = openEdit;
+
+    // Submit edit form -> PUT /projects/{id}
+    document.getElementById('editProjectForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editId').value;
+        const payload = {
+            name: document.getElementById('editName').value,
+            location: document.getElementById('editLocation').value || null,
+            startDate: document.getElementById('editStartDate').value || null,
+            endDate: document.getElementById('editEndDate').value || null,
+            budget: document.getElementById('editBudget').value ? Number(document.getElementById('editBudget').value) : null,
+            status: document.getElementById('editStatus').value || null,
+            description: document.getElementById('editDescription').value || null
+        };
+
+        try {
+            const res = await fetch(`${apiBase}/projects/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+                const text = await res.text();
+                alert(`Update failed (${res.status})\n${text}`);
+                return;
+            }
+            bootstrap.Modal.getInstance(document.getElementById('editProjectModal')).hide();
+            await loadProjects();
+        } catch (err) {
+            console.error(err);
+            alert('Update failed.');
+        }
+    });
+
+    // Delete -> DELETE /projects/{id}
+    async function deleteProject(id) {
+        if (!confirm('Delete this project? This action cannot be undone.')) return;
+        try {
+            const res = await fetch(`${apiBase}/projects/${id}`, { method: 'DELETE' });
+            if (!res.ok && res.status !== 204) {
+                const text = await res.text();
+                alert(`Delete failed (${res.status})\n${text}`);
+                return;
+            }
+            await loadProjects();
+        } catch (err) {
+            console.error(err);
+            alert('Delete failed.');
+        }
+    }
+    window.deleteProject = deleteProject;
+
+    // ===== VALIDATION FUNCTIONS =====
+    
+    /**
+     * Initialize validation for all project forms
+     */
+    function initializeValidation() {
+        // Add validation to budget fields
+        const budgetFields = [
+            document.getElementById('projectBudget'),
+            document.getElementById('editBudget')
+        ];
+        
+        budgetFields.forEach(field => {
+            if (field) {
+                addBudgetValidation(field);
+            }
+        });
+        
+        // Add validation to date fields
+        addDateValidation();
+        
+        // Add validation to required fields
+        addRequiredFieldValidation();
+        
+        // Add validation to location fields
+        addLocationValidation();
+    }
+    
+    /**
+     * Add budget validation to a field
+     */
+    function addBudgetValidation(inputElement) {
+        // Set minimum value to 0.01 (greater than 0)
+        inputElement.setAttribute('min', '0.01');
+        inputElement.setAttribute('step', '0.01');
+        
+        // Add real-time validation on input
+        inputElement.addEventListener('input', function() {
+            validateBudgetField(this);
+        });
+        
+        // Add validation on blur (when user leaves the field)
+        inputElement.addEventListener('blur', function() {
+            validateBudgetField(this);
+        });
+    }
+    
+    /**
+     * Validate budget field
+     */
+    function validateBudgetField(inputElement) {
+        const value = parseFloat(inputElement.value);
+        const errorId = inputElement.id + '-error';
+        
+        // Remove existing error message
+        removeValidationError(errorId);
+        
+        // If field is empty, it's valid (budget is optional)
+        if (!inputElement.value || inputElement.value.trim() === '') {
+            inputElement.classList.remove('is-invalid');
+            inputElement.classList.remove('is-valid');
+            return true;
+        }
+        
+        // Check if value is not a valid number
+        if (isNaN(value)) {
+            showValidationError(inputElement, errorId, 'Please enter a valid number');
+            return false;
+        }
+        
+        // Check if value is less than or equal to 0
+        if (value <= 0) {
+            showValidationError(inputElement, errorId, 'Budget must be greater than $0.00');
+            return false;
+        }
+        
+        // Check if value has more than 2 decimal places
+        const decimalPlaces = (value.toString().split('.')[1] || '').length;
+        if (decimalPlaces > 2) {
+            showValidationError(inputElement, errorId, 'Budget cannot have more than 2 decimal places');
+            return false;
+        }
+        
+        // Check if value is unreasonably large (greater than $100 million)
+        if (value > 100000000) {
+            showValidationError(inputElement, errorId, 'Budget cannot exceed $100,000,000.00');
+            return false;
+        }
+        
+        // If we get here, the value is valid
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Add date validation
+     */
+    function addDateValidation() {
+        const startDateFields = [document.getElementById('startDate'), document.getElementById('editStartDate')];
+        const endDateFields = [document.getElementById('endDate'), document.getElementById('editEndDate')];
+        
+        // Validate start date
+        startDateFields.forEach(field => {
+            if (field) {
+                field.addEventListener('change', function() {
+                    validateDateRange();
+                });
+            }
+        });
+        
+        // Validate end date
+        endDateFields.forEach(field => {
+            if (field) {
+                field.addEventListener('change', function() {
+                    validateDateRange();
+                });
+            }
+        });
+    }
+    
+    /**
+     * Validate date range (start date should be before end date)
+     */
+    function validateDateRange() {
+        const startDateFields = [document.getElementById('startDate'), document.getElementById('editStartDate')];
+        const endDateFields = [document.getElementById('endDate'), document.getElementById('editEndDate')];
+        
+        // Check both add and edit forms
+        for (let i = 0; i < startDateFields.length; i++) {
+            const startField = startDateFields[i];
+            const endField = endDateFields[i];
+            
+            if (!startField || !endField) continue;
+            
+            const startDate = startField.value;
+            const endDate = endField.value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (start >= end) {
+                    const errorId = endField.id + '-date-error';
+                    showValidationError(endField, errorId, 'End date must be after start date');
+                } else {
+                    const errorId = endField.id + '-date-error';
+                    removeValidationError(errorId);
+                    endField.classList.remove('is-invalid');
+                    endField.classList.add('is-valid');
+                }
+            }
+        }
+    }
+    
+    /**
+     * Add required field validation
+     */
+    function addRequiredFieldValidation() {
+        const requiredFields = [
+            document.getElementById('projectName'),
+            document.getElementById('editName')
+        ];
+        
+        requiredFields.forEach(field => {
+            if (field) {
+                field.addEventListener('blur', function() {
+                    validateRequiredField(this);
+                });
+                
+                field.addEventListener('input', function() {
+                    // Clear validation state on input
+                    this.classList.remove('is-invalid', 'is-valid');
+                    const errorId = this.id + '-required-error';
+                    removeValidationError(errorId);
+                });
+            }
+        });
+    }
+    
+    /**
+     * Validate required field
+     */
+    function validateRequiredField(inputElement) {
+        const errorId = inputElement.id + '-required-error';
+        
+        // Remove existing error message
+        removeValidationError(errorId);
+        
+        // Check if field is empty
+        if (!inputElement.value || inputElement.value.trim() === '') {
+            showValidationError(inputElement, errorId, 'This field is required');
+            return false;
+        }
+        
+        // Check minimum length
+        if (inputElement.value.trim().length < 2) {
+            showValidationError(inputElement, errorId, 'Must be at least 2 characters long');
+            return false;
+        }
+        
+        // Check maximum length
+        if (inputElement.value.trim().length > 255) {
+            showValidationError(inputElement, errorId, 'Must be less than 255 characters');
+            return false;
+        }
+        
+        // If we get here, the value is valid
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Add location field validation
+     */
+    function addLocationValidation() {
+        const locationFields = [
+            document.getElementById('projectLocation'),
+            document.getElementById('editLocation')
+        ];
+        
+        locationFields.forEach(field => {
+            if (field) {
+                field.addEventListener('blur', function() {
+                    validateLocationField(this);
+                });
+                
+                field.addEventListener('input', function() {
+                    // Clear validation state on input
+                    this.classList.remove('is-invalid', 'is-valid');
+                    const errorId = this.id + '-location-error';
+                    removeValidationError(errorId);
+                });
+            }
+        });
+    }
+    
+    /**
+     * Validate location field
+     */
+    function validateLocationField(inputElement) {
+        const errorId = inputElement.id + '-location-error';
+        
+        // Remove existing error message
+        removeValidationError(errorId);
+        
+        // If field is empty, it's valid (location is optional)
+        if (!inputElement.value || inputElement.value.trim() === '') {
+            inputElement.classList.remove('is-invalid');
+            inputElement.classList.remove('is-valid');
+            return true;
+        }
+        
+        // Check minimum length
+        if (inputElement.value.trim().length < 2) {
+            showValidationError(inputElement, errorId, 'Location must be at least 2 characters long');
+            return false;
+        }
+        
+        // Check maximum length
+        if (inputElement.value.trim().length > 255) {
+            showValidationError(inputElement, errorId, 'Location must be less than 255 characters');
+            return false;
+        }
+        
+        // If we get here, the value is valid
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Show validation error
+     */
+    function showValidationError(inputElement, errorId, message) {
+        inputElement.classList.remove('is-valid');
+        inputElement.classList.add('is-invalid');
+        
+        // Create error message element if it doesn't exist
+        let errorElement = document.getElementById(errorId);
+        if (!errorElement) {
+            errorElement = document.createElement('div');
+            errorElement.id = errorId;
+            errorElement.className = 'invalid-feedback';
+            inputElement.parentNode.appendChild(errorElement);
+        }
+        
+        errorElement.textContent = message;
+    }
+    
+    /**
+     * Remove validation error
+     */
+    function removeValidationError(errorId) {
+        const errorElement = document.getElementById(errorId);
+        if (errorElement) {
+            errorElement.remove();
+        }
+    }
+    
+    /**
+     * Validate entire form
+     */
+    function validateForm(formElement) {
+        let allValid = true;
+        
+        // Validate required fields
+        const requiredFields = formElement.querySelectorAll('input[required]');
+        requiredFields.forEach(field => {
+            if (!validateRequiredField(field)) {
+                allValid = false;
+            }
+        });
+        
+        // Validate budget fields
+        const budgetFields = formElement.querySelectorAll('input[name="budget"]');
+        budgetFields.forEach(field => {
+            if (field.value && !validateBudgetField(field)) {
+                allValid = false;
+            }
+        });
+        
+        // Validate location fields
+        const locationFields = formElement.querySelectorAll('input[name="location"]');
+        locationFields.forEach(field => {
+            if (field.value && !validateLocationField(field)) {
+                allValid = false;
+            }
+        });
+        
+        // Validate date range
+        validateDateRange();
+        const dateErrors = formElement.querySelectorAll('.is-invalid');
+        if (dateErrors.length > 0) {
+            allValid = false;
+        }
+        
+        return allValid;
+    }
+    
+    /**
+     * Show alert message
+     */
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+        
+        const container = document.querySelector('.container-fluid');
+        container.insertBefore(alertDiv, container.firstChild);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+    
+    // Initialize validation when DOM is loaded
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeValidation();
+    });
+    
+    // Override form submissions to include validation
+    (function() {
+        // Add validation to project creation form
+        const addProjectForm = document.getElementById('addProjectForm');
+        if (addProjectForm) {
+            addProjectForm.addEventListener('submit', function(e) {
+                if (!validateForm(this)) {
+                    e.preventDefault();
+                    showAlert('Please fix the validation errors before submitting.', 'danger');
+                    return false;
+                }
+            });
+        }
+        
+        // Add validation to project edit form
+        const editProjectForm = document.getElementById('editProjectForm');
+        if (editProjectForm) {
+            editProjectForm.addEventListener('submit', function(e) {
+                if (!validateForm(this)) {
+                    e.preventDefault();
+                    showAlert('Please fix the validation errors before submitting.', 'danger');
+                    return false;
+                }
+            });
+        }
+    })();
+</script>
+
+</body>
+</html>

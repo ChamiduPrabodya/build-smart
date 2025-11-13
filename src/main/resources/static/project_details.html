@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Details - BuildSmart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        :root {
+            --primary-blue: #1359f3;
+            --gradient-blue: linear-gradient(135deg, #5b7dfc 0%, #1359f3 100%);
+            --dark-blue: #031230;
+            --light-gray: #f8f9fa;
+            --text-gray: #333;
+            --border-radius: 10px;
+        }
+
+        /* ===============================
+           GLOBAL
+        ================================= */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-gray);
+            color: var(--text-gray);
+            min-height: 100vh;
+        }
+
+        /* ===============================
+           NAVBAR
+        ================================= */
+        .navbar {
+            background: var(--gradient-blue);
+            padding: 0.7rem 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            transition: 0.3s ease;
+            padding: 0.55rem 0.9rem;
+            border-radius: 20px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: #fff;
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+        }
+
+        /* ===============================
+           DROPDOWNS
+        ================================= */
+        .dropdown-menu {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .dropdown-item {
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        /* ===============================
+           PAGE HEADER
+        ================================= */
+        h2 {
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 1.2rem;
+        }
+
+        /* ===============================
+           CARDS (Profile & Info)
+        ================================= */
+        .profile-card {
+            border: none;
+            border-radius: var(--border-radius);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease;
+            background-color: #fff;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            font-weight: 600;
+        }
+
+        /* Avatar */
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: #e9ecef;
+        }
+
+        /* ===============================
+           BUTTONS (Compact + Balanced)
+        ================================= */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.35rem 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Primary */
+        .btn-primary {
+            background: var(--primary-blue);
+            border: none;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #0f47cc;
+        }
+
+        /* Outline Buttons */
+        .btn-outline-primary,
+        .btn-outline-info,
+        .btn-outline-secondary,
+        .btn-outline-danger {
+            border-width: 1px;
+            font-weight: 500;
+        }
+
+        .btn-outline-primary {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        .btn-outline-info {
+            border-color: #0dcaf0;
+            color: #0dcaf0;
+        }
+
+        .btn-outline-info:hover {
+            background: #0dcaf0;
+            color: #fff;
+        }
+
+        .btn-outline-secondary {
+            border-color: #6c757d;
+            color: #6c757d;
+        }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: #fff;
+        }
+
+        .btn-outline-danger {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .btn-outline-danger:hover {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        /* ===============================
+           TABLES
+        ================================= */
+        .table-hover tbody tr:hover {
+            background-color: rgba(19, 89, 243, 0.05);
+            transition: 0.2s;
+        }
+
+        /* ===============================
+           MODALS
+        ================================= */
+        .modal-content {
+            border-radius: var(--border-radius);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #eee;
+            background: #f9fafc;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #eee;
+        }
+
+        /* ===============================
+           FOOTER
+        ================================= */
+        footer {
+            border-top: 1px solid #e9ecef;
+            font-size: 0.9rem;
+            background-color: #fff;
+            color: #666;
+        }
+
+        /* ===============================
+           RESPONSIVE
+        ================================= */
+        @media (max-width: 768px) {
+            .navbar-nav .nav-link {
+                text-align: center;
+                margin: 5px 0;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+            }
+
+            .card-header h5 {
+                font-size: 1rem;
+            }
+        }
+
+    </style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/finance.html"><i class="bi bi-building"></i> BuildSmart</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+                <li class="nav-item"><a class="nav-link" href="employees.html">HR</a></li>
+                <li class="nav-item"><a class="nav-link" href="site-manager.html">Site</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle"></i> Welcome
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><hr class="dropdown-divider"/></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container-fluid mt-4">
+    <div class="row mb-2">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/finance.html">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="projects.html">Projects</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumb-project-name">Project</li>
+                </ol>
+            </nav>
+            <h2><i class="bi bi-diagram-3 me-2"></i>Project Details: <span id="page-project-name">...</span></h2>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARD -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card project-summary">
+                <div class="card-body">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-3">
+                            <h6>Project Name</h6>
+                            <p class="mb-0"><strong id="summary-name">...</strong></p>
+                        </div>
+                        <div class="col-md-3">
+                            <h6>Location</h6>
+                            <p class="mb-0" id="summary-location">...</p>
+                        </div>
+                        <div class="col-md-2">
+                            <h6>Start Date</h6>
+                            <p class="mb-0" id="summary-start">—</p>
+                        </div>
+                        <div class="col-md-2">
+                            <h6>End Date</h6>
+                            <p class="mb-0" id="summary-end">—</p>
+                        </div>
+                        <div class="col-md-2">
+                            <h6>Status</h6>
+                            <span class="badge bg-secondary" id="summary-status">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="projectTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tasks-tab" data-bs-toggle="tab" data-bs-target="#tasks" type="button" role="tab">
+                        <i class="bi bi-list-task me-2"></i>Tasks
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="financials-tab" data-bs-toggle="tab" data-bs-target="#financials" type="button" role="tab">
+                        <i class="bi bi-currency-dollar me-2"></i>Financials
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="projectTabsContent">
+                <!-- TASKS TAB -->
+                <div class="tab-pane fade show active" id="tasks" role="tabpanel">
+                    <div class="card border-top-0">
+                        <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Project Tasks</h5>
+                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addTaskModal">
+                                <i class="bi bi-plus-circle me-1"></i>Add New Task
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle" id="tasks-table">
+                                    <thead>
+                                    <tr>
+                                        <th>Task Name</th>
+                                        <th>Due Date</th>
+                                        <th>Assigned To</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody id="tasks-tbody">
+                                    <tr><td colspan="5" class="text-center text-muted">Loading…</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- FINANCIALS TAB -->
+                <div class="tab-pane fade" id="financials" role="tabpanel">
+                    <div class="card border-top-0">
+                        <div class="card-header bg-transparent">
+                            <h5 class="mb-0">Financial Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- Financial Summary Cards -->
+                            <div class="financial-summary mb-4">
+                                <div class="row text-center">
+                                    <div class="col-md-3">
+                                        <h6 class="text-muted">Total Budget</h6>
+                                        <h3 class="text-primary" id="fin-budget">—</h3>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6 class="text-muted">Total Expenses</h6>
+                                        <h3 class="text-warning" id="fin-expenses">—</h3>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6 class="text-muted">Remaining Budget</h6>
+                                        <h3 class="text-success" id="fin-remaining">—</h3>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h6 class="text-muted">Pending Payments</h6>
+                                        <h3 class="text-danger" id="fin-pending">—</h3>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-12">
+                                        <div class="progress" style="height:25px">
+                                            <div class="progress-bar bg-warning" id="fin-progress" role="progressbar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0% Budget Used</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Expense Categories Breakdown -->
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6>Expense Categories</h6>
+                                    <div id="expense-categories">
+                                        <div class="text-center text-muted py-3">Loading...</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Recent Expenses</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Category</th>
+                                                    <th>Amount</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="recent-expenses-tbody">
+                                                <tr><td colspan="3" class="text-center text-muted">Loading...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Payment Requests Section -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="mb-0">Payment Requests</h6>
+                                        <span class="badge bg-info" id="payment-requests-count">0</span>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Date</th>
+                                                    <th>Amount</th>
+                                                    <th>Requested By</th>
+                                                    <th>Description</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="payment-requests-tbody">
+                                                <tr><td colspan="6" class="text-center text-muted">Loading...</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="modal fade" id="addTaskModal" tabindex="-1" aria-labelledby="addTaskModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addTaskModalLabel"><i class="bi bi-plus-circle me-2"></i>Add New Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addTaskForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="taskName" class="form-label">Task Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="taskName" name="name" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="taskDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="taskDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="dueDate" class="form-label">Due Date</label>
+                        <input type="date" class="form-control" id="dueDate" name="dueDate" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="assignedTo" class="form-label">Assigned To</label>
+                        <input type="text" class="form-control" id="assignedTo" name="assignedTo" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="status" class="form-label">Status</label>
+                        <select id="status" name="status" class="form-select">
+                            <option value="NEW">NEW</option>
+                            <option value="IN_PROGRESS">IN_PROGRESS</option>
+                            <option value="DONE">DONE</option>
+                            <option value="BLOCKED">BLOCKED</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer class="bg-light text-center text-muted py-3 mt-5">
+    <div class="container">
+        <p class="mb-0">&copy; 2024 BuildSmart Construction Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script>
+    // ---- Utility ----
+    const apiBase = 'http://localhost:8080';
+    const qs = new URLSearchParams(location.search);
+    const projectId = Number(qs.get('id') || '1'); // default to id=1 for local testing
+
+    const formatDate = (iso) => {
+        if (!iso) return '—';
+        try { return new Date(iso).toISOString().slice(0,10); } catch { return '—'; }
+    };
+
+    const badgeForStatus = (status) => {
+        const s = (status||'').toUpperCase();
+        const map = {
+            'NEW':'secondary', 'PENDING':'warning', 'IN_PROGRESS':'primary', 'DONE':'success', 'BLOCKED':'danger', 'COMPLETED':'success'
+        };
+        return `<span class="badge bg-${map[s]||'secondary'} status-badge">${s||'—'}</span>`;
+    };
+
+    // ---- Load Project ----
+    async function loadProject() {
+        const res = await fetch(`${apiBase}/projects/${projectId}`);
+        if (!res.ok) throw new Error('Failed to load project');
+        const p = await res.json();
+        document.getElementById('breadcrumb-project-name').textContent = p.name || 'Project';
+        document.getElementById('page-project-name').textContent = p.name || 'Project';
+        document.getElementById('summary-name').textContent = p.name || '—';
+        document.getElementById('summary-location').textContent = p.location || '—';
+        document.getElementById('summary-start').textContent = formatDate(p.startDate);
+        document.getElementById('summary-end').textContent = formatDate(p.endDate);
+        document.getElementById('summary-status').outerHTML = badgeForStatus(p.status);
+
+        // Load real financial data
+        loadFinancialData();
+    }
+
+    // ---- Load Tasks ----
+    async function loadTasks() {
+        const tbody = document.getElementById('tasks-tbody');
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">Loading…</td></tr>';
+        const res = await fetch(`${apiBase}/tasks/project/${projectId}`);
+        if (!res.ok) { tbody.innerHTML = `<tr><td colspan="5" class="text-danger">Failed to load tasks</td></tr>`; return; }
+        const tasks = await res.json();
+        if (!tasks.length) { tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No tasks yet</td></tr>'; return; }
+        tbody.innerHTML = tasks.map(t => `
+        <tr>
+          <td>${t.name ?? '—'}</td>
+          <td>${formatDate(t.dueDate)}</td>
+          <td>${t.assignedTo ?? '—'}</td>
+          <td>${badgeForStatus(t.status)}</td>
+          <td class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-secondary" onclick="promptUpdateStatus(${t.id}, '${(t.status||'').replace(/'/g, "\'")}')">
+              <i class="bi bi-pencil"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" onclick="deleteTask(${t.id})">
+              <i class="bi bi-trash"></i>
+            </button>
+          </td>
+        </tr>`).join('');
+    }
+
+    // ---- Create Task ----
+    document.getElementById('addTaskForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const data = Object.fromEntries(new FormData(form).entries());
+        // Convert empty strings to null
+        Object.keys(data).forEach(k => { if (data[k] === '') data[k] = null; });
+
+        const res = await fetch(`${apiBase}/tasks/project/${projectId}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        if (!res.ok) { alert('Failed to add task'); return; }
+        form.reset();
+        const modal = bootstrap.Modal.getInstance(document.getElementById('addTaskModal'));
+        modal.hide();
+        loadTasks();
+    });
+
+    // ---- Update Status (uses your TaskService.updateStatus) ----
+    async function promptUpdateStatus(taskId, current) {
+        const next = prompt('Enter status (NEW, IN_PROGRESS, DONE, BLOCKED, COMPLETED):', current || 'NEW');
+        if (!next) return;
+        const res = await fetch(`${apiBase}/tasks/${taskId}/status?status=${encodeURIComponent(next)}`, {
+            method: 'PUT'
+        });
+        if (!res.ok) { alert('Failed to update status'); return; }
+        loadTasks();
+    }
+
+    // ---- Delete Task ----
+    async function deleteTask(taskId) {
+        if (!confirm('Delete this task?')) return;
+        const res = await fetch(`${apiBase}/tasks/${taskId}`, { method: 'DELETE' });
+        if (!res.ok) { alert('Failed to delete task'); return; }
+        loadTasks();
+    }
+
+    // ---- Load Financial Data ----
+    async function loadFinancialData() {
+        try {
+            const res = await fetch(`${apiBase}/api/projects/${projectId}/financial-summary`);
+            if (!res.ok) throw new Error('Failed to load financial data');
+            const data = await res.json();
+            
+            // Update financial summary
+            document.getElementById('fin-budget').textContent = data.totalBudget ? `$${Number(data.totalBudget).toLocaleString()}` : '—';
+            document.getElementById('fin-expenses').textContent = data.totalExpenses ? `$${Number(data.totalExpenses).toLocaleString()}` : '—';
+            document.getElementById('fin-remaining').textContent = data.remainingBudget ? `$${Number(data.remainingBudget).toLocaleString()}` : '—';
+            document.getElementById('fin-pending').textContent = data.pendingPayments ? `$${Number(data.pendingPayments).toLocaleString()}` : '—';
+            
+            // Update progress bar
+            const usedPct = Math.round(data.budgetUsedPercentage || 0);
+            const pb = document.getElementById('fin-progress');
+            pb.style.width = `${usedPct}%`;
+            pb.setAttribute('aria-valuenow', usedPct);
+            pb.textContent = `${usedPct}% Budget Used`;
+            
+            // Update expense categories
+            updateExpenseCategories(data.expensesByCategory);
+            
+            // Load recent expenses and payment requests
+            await Promise.all([
+                loadRecentExpenses(),
+                loadPaymentRequests()
+            ]);
+            
+        } catch (error) {
+            console.error('Error loading financial data:', error);
+        }
+    }
+
+    // ---- Update Expense Categories ----
+    function updateExpenseCategories(categories) {
+        const container = document.getElementById('expense-categories');
+        if (!categories || Object.keys(categories).length === 0) {
+            container.innerHTML = '<div class="text-center text-muted py-3">No expenses yet</div>';
+            return;
+        }
+        
+        const total = Object.values(categories).reduce((sum, amount) => sum + Number(amount), 0);
+        const categoryHtml = Object.entries(categories).map(([category, amount]) => {
+            const percentage = total > 0 ? Math.round((Number(amount) / total) * 100) : 0;
+            return `
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-secondary">${category}</span>
+                    <div class="flex-grow-1 mx-2">
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-info" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                    <small class="text-muted">$${Number(amount).toLocaleString()}</small>
+                </div>
+            `;
+        }).join('');
+        
+        container.innerHTML = categoryHtml;
+    }
+
+    // ---- Load Recent Expenses ----
+    async function loadRecentExpenses() {
+        try {
+            const res = await fetch(`${apiBase}/api/projects/${projectId}/recent-expenses?limit=5`);
+            if (!res.ok) throw new Error('Failed to load recent expenses');
+            const expenses = await res.json();
+            
+            const tbody = document.getElementById('recent-expenses-tbody');
+            if (!expenses.length) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted">No expenses yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = expenses.map(expense => `
+                <tr>
+                    <td>${formatDate(expense.expenseDate)}</td>
+                    <td><span class="badge bg-light text-dark">${expense.category}</span></td>
+                    <td>$${Number(expense.amount).toLocaleString()}</td>
+                </tr>
+            `).join('');
+            
+        } catch (error) {
+            console.error('Error loading recent expenses:', error);
+            document.getElementById('recent-expenses-tbody').innerHTML = 
+                '<tr><td colspan="3" class="text-danger">Failed to load expenses</td></tr>';
+        }
+    }
+
+    // ---- Load Payment Requests ----
+    async function loadPaymentRequests() {
+        try {
+            const res = await fetch(`${apiBase}/api/projects/${projectId}/payment-requests`);
+            if (!res.ok) throw new Error('Failed to load payment requests');
+            const paymentRequests = await res.json();
+            
+            const tbody = document.getElementById('payment-requests-tbody');
+            const countBadge = document.getElementById('payment-requests-count');
+            
+            countBadge.textContent = paymentRequests.length;
+            
+            if (!paymentRequests.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No payment requests yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = paymentRequests.map(pr => `
+                <tr>
+                    <td>${formatDate(pr.requestDate)}</td>
+                    <td>$${Number(pr.amount).toLocaleString()}</td>
+                    <td>${pr.requestedBy || '—'}</td>
+                    <td>${pr.description || '—'}</td>
+                    <td>${getStatusBadge(pr.status)}</td>
+                    <td>
+                        ${pr.status === 'PENDING' ? `
+                            <button class="btn btn-sm btn-success me-1" onclick="approvePaymentRequest(${pr.id})">
+                                <i class="bi bi-check-circle"></i> Approve
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="rejectPaymentRequest(${pr.id})">
+                                <i class="bi bi-x-circle"></i> Reject
+                            </button>
+                        ` : '—'}
+                    </td>
+                </tr>
+            `).join('');
+            
+        } catch (error) {
+            console.error('Error loading payment requests:', error);
+            document.getElementById('payment-requests-tbody').innerHTML = 
+                '<tr><td colspan="6" class="text-danger">Failed to load payment requests</td></tr>';
+        }
+    }
+
+    // ---- Payment Request Status Badge ----
+    function getStatusBadge(status) {
+        const statusMap = {
+            'PENDING': 'bg-warning',
+            'APPROVED': 'bg-success',
+            'REJECTED': 'bg-danger'
+        };
+        return `<span class="badge ${statusMap[status] || 'bg-secondary'}">${status}</span>`;
+    }
+
+    // ---- Approve Payment Request ----
+    async function approvePaymentRequest(paymentRequestId) {
+        const approvedBy = prompt('Enter your name for approval:');
+        if (!approvedBy) return;
+        
+        try {
+            const res = await fetch(`${apiBase}/api/projects/payment-requests/${paymentRequestId}/approve?approvedBy=${encodeURIComponent(approvedBy)}`, {
+                method: 'PUT'
+            });
+            
+            if (!res.ok) throw new Error('Failed to approve payment request');
+            
+            alert('Payment request approved successfully!');
+            await loadPaymentRequests(); // Refresh the list
+            await loadFinancialData(); // Refresh financial summary
+            
+        } catch (error) {
+            console.error('Error approving payment request:', error);
+            alert('Failed to approve payment request. Please try again.');
+        }
+    }
+
+    // ---- Reject Payment Request ----
+    async function rejectPaymentRequest(paymentRequestId) {
+        const rejectedBy = prompt('Enter your name:');
+        if (!rejectedBy) return;
+        
+        const reason = prompt('Enter rejection reason (optional):');
+        
+        try {
+            let url = `${apiBase}/api/projects/payment-requests/${paymentRequestId}/reject?rejectedBy=${encodeURIComponent(rejectedBy)}`;
+            if (reason) {
+                url += `&reason=${encodeURIComponent(reason)}`;
+            }
+            
+            const res = await fetch(url, {
+                method: 'PUT'
+            });
+            
+            if (!res.ok) throw new Error('Failed to reject payment request');
+            
+            alert('Payment request rejected successfully!');
+            await loadPaymentRequests(); // Refresh the list
+            await loadFinancialData(); // Refresh financial summary
+            
+        } catch (error) {
+            console.error('Error rejecting payment request:', error);
+            alert('Failed to reject payment request. Please try again.');
+        }
+    }
+
+    // Expose to onclick
+    window.promptUpdateStatus = promptUpdateStatus;
+    window.deleteTask = deleteTask;
+    window.approvePaymentRequest = approvePaymentRequest;
+    window.rejectPaymentRequest = rejectPaymentRequest;
+
+    // ---- Init ----
+    (async function init(){
+        try {
+            await loadProject();
+            await loadTasks();
+        } catch (e) {
+            console.error(e);
+            alert('Failed to load project data. Is the backend running on http://localhost:8080?');
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Site Manager — Daily Work</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary-blue: #1359f3;
+            --gradient-blue: linear-gradient(135deg, #5b7dfc 0%, #1359f3 100%);
+            --dark-blue: #031230;
+            --light-gray: #f8f9fa;
+            --text-gray: #333;
+            --border-radius: 10px;
+        }
+        :root{ --success:#198754; --warn:#ffc107; --primary:#0d6efd; --danger:#dc3545; }
+        .project-summary{ background:linear-gradient(135deg,#1359F3 0%,#031230 100%); color:#fff }
+        .table thead th{ white-space:nowrap }
+        .workflow-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .status-draft { background-color: #f8f9fa; color: #6c757d; }
+        .status-submitted { background-color: #fff3cd; color: #856404; }
+        .status-open { background-color: #f8d7da; color: #721c24; }
+        .status-in-progress { background-color: #d1ecf1; color: #0c5460; }
+        .status-resolved { background-color: #d4edda; color: #155724; }
+        .status-completed { background-color: #d1ecf1; color: #0c5460; }
+
+        /* ===============================
+           VALIDATION STYLES
+        ================================= */
+        .form-control.is-invalid {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+
+        .form-control.is-valid {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
+
+        .invalid-feedback {
+            display: block;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: #dc3545;
+        }
+
+        /* Horizontal Dashboard Stats */
+        .dashboard-stats-horizontal {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-card:nth-child(1) { border-left-color: #0d6efd; }
+        .stat-card:nth-child(2) { border-left-color: #ffc107; }
+        .stat-card:nth-child(3) { border-left-color: #0dcaf0; }
+        .stat-card:nth-child(4) { border-left-color: #dc3545; }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin: 5px 0 0;
+            font-weight: 500;
+        }
+
+        /* Responsive Design for Horizontal Stats */
+        @media (max-width: 1200px) {
+            .stats-container {
+                gap: 15px;
+            }
+            .stat-card {
+                padding: 12px;
+                gap: 12px;
+            }
+            .stat-icon {
+                font-size: 2rem;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .stat-card {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+
+        .navbar {
+            background: var(--gradient-blue);
+            padding: 0.7rem 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-toggler {
+            border: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23ffffff' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255,255,255,0.9)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            transition: 0.3s ease;
+            padding: 0.55rem 0.9rem;
+            border-radius: 20px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar-nav .nav-link.active {
+            background: #fff;
+            color: var(--primary-blue) !important;
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .navbar-nav .nav-link {
+                text-align: center;
+                margin: 5px 0;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+            }
+
+            .card-header h5 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-building"></i> BuildSmart</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="finance.html">Finance</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin.html">Admin</a></li>
+                <li class="nav-item"><a class="nav-link" href="employees.html">HR</a></li>
+                <li class="nav-item"><a class="nav-link active" href="site-manager.html">Site</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html">Users</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" id="userDropdown">
+                        <i class="bi bi-person-circle"></i> <span id="userName">Loading...</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person"></i> Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid mt-4">
+    <div class="card project-summary mb-4">
+        <div class="card-body d-flex flex-wrap align-items-center gap-4">
+            <div>
+                <h4 class="mb-1">Site Manager — Daily Work</h4>
+                <div class="text-white-50">Manage tasks, reports, issues, and safety logs</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Stats - Horizontal Layout -->
+    <div id="dashboardStats" class="dashboard-stats-horizontal mb-4">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-list-task text-primary"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number text-primary" id="totalTasks">0</h3>
+                    <p class="stat-label">Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-exclamation-triangle text-warning"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number text-warning" id="openIssues">0</h3>
+                    <p class="stat-label">Open Issues</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-file-text text-info"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number text-info" id="pendingReports">0</h3>
+                    <p class="stat-label">Pending Reports</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="bi bi-clock-history text-danger"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number text-danger" id="recentIssues">0</h3>
+                    <p class="stat-label">Recent Issues (7 days)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-tasks">Tasks</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-reports">Reports</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-issues">Issues</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-safety">Safety Logs</button></li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- TASKS -->
+        <div class="tab-pane fade show active" id="tab-tasks">
+            <div class="card border-top-0">
+                <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Tasks</h5>
+                    <button class="btn btn-primary btn-sm" onclick="openTaskModal()">+ Add Task</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead><tr><th>Name</th><th>Due</th><th>Assignee</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="tasks-tbody"><tr><td colspan="5" class="text-center text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="tab-pane fade" id="tab-reports">
+            <div class="card border-top-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Daily Reports</h5>
+                    <button class="btn btn-primary btn-sm" onclick="openReportModal()">+ New Report</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead><tr><th>Date</th><th>Summary</th><th>Author</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="reports-tbody"><tr><td colspan="5" class="text-center text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISSUES -->
+        <div class="tab-pane fade" id="tab-issues">
+            <div class="card border-top-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Issues</h5>
+                    <button class="btn btn-primary btn-sm" onclick="openIssueModal()">+ Report Issue</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead><tr><th>Title</th><th>Severity</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="issues-tbody"><tr><td colspan="5" class="text-center text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAFETY -->
+        <div class="tab-pane fade" id="tab-safety">
+            <div class="card border-top-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Safety Logs</h5>
+                    <button class="btn btn-primary btn-sm" onclick="openSafetyModal()">+ New Safety Entry</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="safety-tbody"><tr><td colspan="5" class="text-center text-muted">Loading...</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========= MODALS ========= -->
+<!-- Generic Reusable Modal -->
+<div class="modal fade" id="modalMain" tabindex="-1">
+    <div class="modal-dialog"><div class="modal-content">
+        <div class="modal-header"><h5 id="modalTitle" class="modal-title"></h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <form id="modalForm">
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </form>
+    </div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/common.js"></script>
+<script>
+    const API = {
+        tasks: '/api/site/tasks',
+        reports: '/api/site/reports',
+        issues: '/api/site/issues',
+        safety: '/api/site/safety',
+        dashboard: '/api/site/dashboard/stats'
+    };
+
+    const modal = new bootstrap.Modal(document.getElementById('modalMain'));
+    let currentEntity = null, currentId = null;
+
+    // ------------ DASHBOARD STATS ------------
+    async function showDashboardStats() {
+        try {
+            const res = await fetch(API.dashboard);
+            const stats = await res.json();
+            
+            document.getElementById('totalTasks').textContent = stats.totalTasks || 0;
+            document.getElementById('openIssues').textContent = stats.openIssues || 0;
+            document.getElementById('pendingReports').textContent = stats.pendingReports || 0;
+            document.getElementById('recentIssues').textContent = stats.recentIssues || 0;
+            
+            document.getElementById('dashboardStats').style.display = 'block';
+        } catch (error) {
+            console.error('Error loading dashboard stats:', error);
+            alert('Failed to load dashboard statistics');
+        }
+    }
+
+    // ------------ TASKS CRUD ------------
+    async function loadTasks(){
+        try {
+            const res = await fetch(API.tasks);
+            const data = await res.json();
+            const tbody = document.getElementById('tasks-tbody');
+            tbody.innerHTML = data.length ? data.map(t=>`
+    <tr>
+      <td>${t.name}</td>
+      <td>${t.dueDate||'-'}</td>
+      <td>${t.assignedTo||'-'}</td>
+      <td><span class="workflow-status status-${t.status?.toLowerCase().replace('_', '-') || 'new'}">${t.status||'NEW'}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick="editTask(${t.id})"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteEntity('${API.tasks}',${t.id},loadTasks)"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="5" class="text-center text-muted">No data</td></tr>';
+        } catch (error) {
+            console.error('Error loading tasks:', error);
+            document.getElementById('tasks-tbody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error loading tasks</td></tr>';
+        }
+    }
+
+    function openTaskModal(){
+        currentEntity='tasks'; currentId=null;
+        document.getElementById('modalTitle').innerText='Add Task';
+        document.getElementById('modalBody').innerHTML=`
+    <input type="text" class="form-control mb-2" id="taskName" placeholder="Task Name" required>
+    <textarea class="form-control mb-2" id="taskDesc" placeholder="Description"></textarea>
+    <input type="date" class="form-control mb-2" id="taskDue">
+    <input class="form-control mb-2" id="taskAssignee" placeholder="Assignee">
+    <select class="form-select" id="taskStatus">
+      <option value="NEW">NEW</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="DONE">DONE</option>
+      <option value="BLOCKED">BLOCKED</option>
+      <option value="COMPLETED">COMPLETED</option>
+    </select>`;
+        modal.show();
+    }
+
+    async function editTask(id){
+        try {
+            const t = await (await fetch(`${API.tasks}/${id}`)).json();
+            openTaskModal(); 
+            currentId=id; 
+            document.getElementById('modalTitle').innerText='Edit Task';
+            document.getElementById('taskName').value=t.name||'';
+            document.getElementById('taskDesc').value=t.description||'';
+            document.getElementById('taskDue').value=t.dueDate||'';
+            document.getElementById('taskAssignee').value=t.assignedTo||'';
+            document.getElementById('taskStatus').value=t.status||'NEW';
+        } catch (error) {
+            console.error('Error loading task:', error);
+            alert('Failed to load task details');
+        }
+    }
+
+    // ------------ REPORTS CRUD ------------
+    async function loadReports(){
+        try {
+            const res = await fetch(API.reports);
+            const data = await res.json();
+            const tbody = document.getElementById('reports-tbody');
+            tbody.innerHTML = data.length ? data.map(r=>`
+    <tr>
+      <td>${r.reportDate||'-'}</td>
+      <td>${r.summary}</td>
+      <td>${r.author}</td>
+      <td><span class="workflow-status status-${r.status?.toLowerCase() || 'draft'}">${r.status||'DRAFT'}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick="editReport(${r.id})"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-sm btn-outline-success" onclick="submitReport(${r.id})" title="Submit Report"><i class="bi bi-send"></i></button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteEntity('${API.reports}',${r.id},loadReports)"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="5" class="text-center text-muted">No data</td></tr>';
+        } catch (error) {
+            console.error('Error loading reports:', error);
+            document.getElementById('reports-tbody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error loading reports</td></tr>';
+        }
+    }
+
+    function openReportModal(){
+        currentEntity='reports'; currentId=null;
+        document.getElementById('modalTitle').innerText='New Report';
+        document.getElementById('modalBody').innerHTML=`
+    <input type="date" class="form-control mb-2" id="reportDate" required>
+    <input class="form-control mb-2" id="reportAuthor" placeholder="Author" required>
+    <textarea class="form-control mb-2" id="reportSummary" placeholder="Summary" required></textarea>
+    <textarea class="form-control mb-2" id="reportDetails" placeholder="Detailed Report"></textarea>`;
+        modal.show();
+    }
+
+    async function editReport(id){
+        try {
+            const r = await (await fetch(`${API.reports}/${id}`)).json();
+            openReportModal(); 
+            currentId=id; 
+            document.getElementById('modalTitle').innerText='Edit Report';
+            document.getElementById('reportDate').value=r.reportDate||'';
+            document.getElementById('reportAuthor').value=r.author||'';
+            document.getElementById('reportSummary').value=r.summary||'';
+            document.getElementById('reportDetails').value=r.detailedReport||'';
+        } catch (error) {
+            console.error('Error loading report:', error);
+            alert('Failed to load report details');
+        }
+    }
+
+    async function submitReport(id) {
+        if (confirm('Are you sure you want to submit this report to the Project Manager?')) {
+            try {
+                const res = await fetch(`${API.reports}/${id}/submit`, {method: 'PUT'});
+                if (res.ok) {
+                    alert('Report submitted successfully');
+                    loadReports();
+                } else {
+                    alert('Failed to submit report');
+                }
+            } catch (error) {
+                console.error('Error submitting report:', error);
+                alert('Failed to submit report');
+            }
+        }
+    }
+
+    // ------------ ISSUES CRUD ------------
+    async function loadIssues(){
+        try {
+            const res = await fetch(API.issues);
+            const data = await res.json();
+            const tbody = document.getElementById('issues-tbody');
+            tbody.innerHTML = data.length ? data.map(i=>`
+    <tr>
+      <td>${i.title}</td>
+      <td><span class="badge bg-${i.severity === 'CRITICAL' ? 'danger' : i.severity === 'HIGH' ? 'warning' : i.severity === 'MEDIUM' ? 'info' : 'secondary'}">${i.severity}</span></td>
+      <td>${i.category||'-'}</td>
+      <td><span class="workflow-status status-${i.status?.toLowerCase().replace('_', '-') || 'open'}">${i.status||'OPEN'}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick="editIssue(${i.id})"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-sm btn-outline-success" onclick="resolveIssue(${i.id})" title="Resolve Issue"><i class="bi bi-check-circle"></i></button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteEntity('${API.issues}',${i.id},loadIssues)"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="5" class="text-center text-muted">No data</td></tr>';
+        } catch (error) {
+            console.error('Error loading issues:', error);
+            document.getElementById('issues-tbody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error loading issues</td></tr>';
+        }
+    }
+
+    function openIssueModal(){
+        currentEntity='issues'; currentId=null;
+        document.getElementById('modalTitle').innerText='Report Issue';
+        document.getElementById('modalBody').innerHTML=`
+    <input class="form-control mb-2" id="issueTitle" placeholder="Issue Title" required>
+    <select class="form-select mb-2" id="issueSeverity">
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+      <option value="CRITICAL">CRITICAL</option>
+    </select>
+    <select class="form-select mb-2" id="issueCategory">
+      <option value="SAFETY">SAFETY</option>
+      <option value="MATERIAL">MATERIAL</option>
+      <option value="EQUIPMENT">EQUIPMENT</option>
+      <option value="PERSONNEL">PERSONNEL</option>
+      <option value="QUALITY">QUALITY</option>
+    </select>
+    <select class="form-select mb-2" id="issueStatus">
+      <option value="OPEN">OPEN</option>
+      <option value="IN_PROGRESS">IN_PROGRESS</option>
+      <option value="RESOLVED">RESOLVED</option>
+      <option value="CLOSED">CLOSED</option>
+    </select>
+    <input class="form-control mb-2" id="issueReportedBy" placeholder="Reported By">
+    <textarea class="form-control" id="issueDesc" placeholder="Description"></textarea>`;
+        modal.show();
+    }
+
+    async function editIssue(id){
+        try {
+            const i = await (await fetch(`${API.issues}/${id}`)).json();
+            openIssueModal(); 
+            currentId=id; 
+            document.getElementById('modalTitle').innerText='Edit Issue';
+            document.getElementById('issueTitle').value=i.title||'';
+            document.getElementById('issueSeverity').value=i.severity||'LOW';
+            document.getElementById('issueCategory').value=i.category||'SAFETY';
+            document.getElementById('issueStatus').value=i.status||'OPEN';
+            document.getElementById('issueReportedBy').value=i.reportedBy||'';
+            document.getElementById('issueDesc').value=i.description||'';
+        } catch (error) {
+            console.error('Error loading issue:', error);
+            alert('Failed to load issue details');
+        }
+    }
+
+    async function resolveIssue(id) {
+        const resolution = prompt('Please enter the resolution for this issue:');
+        if (resolution) {
+            try {
+                const res = await fetch(`${API.issues}/${id}/resolve`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({resolution: resolution})
+                });
+                if (res.ok) {
+                    alert('Issue resolved successfully');
+                    loadIssues();
+                } else {
+                    alert('Failed to resolve issue');
+                }
+            } catch (error) {
+                console.error('Error resolving issue:', error);
+                alert('Failed to resolve issue');
+            }
+        }
+    }
+
+    // ------------ SAFETY CRUD ------------
+    async function loadSafety(){
+        try {
+            const res = await fetch(API.safety);
+            const data = await res.json();
+            const tbody = document.getElementById('safety-tbody');
+            tbody.innerHTML = data.length ? data.map(s=>`
+    <tr>
+      <td>${s.date||'-'}</td>
+      <td>${s.type}</td>
+      <td>${s.description}</td>
+      <td><span class="workflow-status status-${s.status?.toLowerCase().replace(' ', '-') || 'open'}">${s.status||'Open'}</span></td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary" onclick="editSafety(${s.id})"><i class="bi bi-pencil"></i></button>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteEntity('${API.safety}',${s.id},loadSafety)"><i class="bi bi-trash"></i></button>
+      </td>
+    </tr>`).join('') : '<tr><td colspan="5" class="text-center text-muted">No data</td></tr>';
+        } catch (error) {
+            console.error('Error loading safety records:', error);
+            document.getElementById('safety-tbody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Error loading safety records</td></tr>';
+        }
+    }
+
+    function openSafetyModal(){
+        currentEntity='safety'; currentId=null;
+        document.getElementById('modalTitle').innerText='New Safety Log';
+        document.getElementById('modalBody').innerHTML=`
+    <input type="date" class="form-control mb-2" id="safetyDate" required>
+    <select class="form-select mb-2" id="safetyType" required>
+      <option value="Inspection">Inspection</option>
+      <option value="Incident">Incident</option>
+      <option value="Training">Training</option>
+      <option value="Audit">Audit</option>
+    </select>
+    <select class="form-select mb-2" id="safetyStatus">
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Closed">Closed</option>
+      <option value="Resolved">Resolved</option>
+    </select>
+    <textarea class="form-control" id="safetyDesc" placeholder="Description" required></textarea>`;
+        modal.show();
+    }
+
+    async function editSafety(id){
+        try {
+            const s = await (await fetch(`${API.safety}/${id}`)).json();
+            openSafetyModal(); 
+            currentId=id; 
+            document.getElementById('modalTitle').innerText='Edit Safety Log';
+            document.getElementById('safetyDate').value=s.date||'';
+            document.getElementById('safetyType').value=s.type||'Inspection';
+            document.getElementById('safetyStatus').value=s.status||'Open';
+            document.getElementById('safetyDesc').value=s.description||'';
+        } catch (error) {
+            console.error('Error loading safety record:', error);
+            alert('Failed to load safety record details');
+        }
+    }
+
+    // ------------ GENERIC SAVE + DELETE ------------
+    document.getElementById('modalForm').addEventListener('submit', async e=>{
+        e.preventDefault();
+        
+        // Validate form before saving
+        if (!validateForm()) {
+            alert('Please fix the validation errors before submitting.');
+            return;
+        }
+        
+        try {
+            const payload = buildPayload();
+            const url = currentId ? `${API[currentEntity]}/${currentId}` : API[currentEntity];
+            const method = currentId ? 'PUT' : 'POST';
+            const res = await fetch(url, {
+                method, 
+                headers:{'Content-Type':'application/json'}, 
+                body:JSON.stringify(payload)
+            });
+            if(res.ok){ 
+                modal.hide(); 
+                alert('Saved successfully'); 
+                reloadEntity(); 
+            } else {
+                const errorText = await res.text();
+                alert('Failed to save: ' + errorText);
+            }
+        } catch (error) {
+            console.error('Error saving:', error);
+            alert('Failed to save');
+        }
+    });
+
+    function buildPayload(){
+        switch(currentEntity){
+            case 'tasks': return { 
+                name: document.getElementById('taskName').value, 
+                description: document.getElementById('taskDesc').value, 
+                dueDate: document.getElementById('taskDue').value, 
+                assignedTo: document.getElementById('taskAssignee').value, 
+                status: document.getElementById('taskStatus').value,
+                project: {id: 1}
+            };
+            case 'reports': return { 
+                reportDate: document.getElementById('reportDate').value, 
+                author: document.getElementById('reportAuthor').value, 
+                summary: document.getElementById('reportSummary').value,
+                detailedReport: document.getElementById('reportDetails').value,
+                project: {id: 1}
+            };
+            case 'issues': return { 
+                title: document.getElementById('issueTitle').value, 
+                severity: document.getElementById('issueSeverity').value, 
+                category: document.getElementById('issueCategory').value,
+                status: document.getElementById('issueStatus').value, 
+                reportedBy: document.getElementById('issueReportedBy').value,
+                description: document.getElementById('issueDesc').value,
+                project: {id: 1}
+            };
+            case 'safety': return { 
+                date: document.getElementById('safetyDate').value, 
+                type: document.getElementById('safetyType').value, 
+                status: document.getElementById('safetyStatus').value,
+                description: document.getElementById('safetyDesc').value,
+                project: {id: 1}
+            };
+        }
+    }
+
+    async function deleteEntity(baseUrl, id, reloadFn){
+        if(confirm('Are you sure you want to delete this record?')){
+            try {
+                const res = await fetch(`${baseUrl}/${id}`, {method:'DELETE'});
+                if(res.ok){ 
+                    alert('Deleted successfully'); 
+                    reloadFn(); 
+                } else {
+                    alert('Failed to delete');
+                }
+            } catch (error) {
+                console.error('Error deleting:', error);
+                alert('Failed to delete');
+            }
+        }
+    }
+
+    function reloadEntity(){
+        if(currentEntity==='tasks') loadTasks();
+        if(currentEntity==='reports') loadReports();
+        if(currentEntity==='issues') loadIssues();
+        if(currentEntity==='safety') loadSafety();
+    }
+
+    // ===== VALIDATION FUNCTIONS =====
+    
+    /**
+     * Initialize validation for all site manager forms
+     */
+    function initializeValidation() {
+        // Add validation to task forms
+        addTaskValidation();
+        
+        // Add validation to report forms
+        addReportValidation();
+        
+        // Add validation to issue forms
+        addIssueValidation();
+        
+        // Add validation to safety forms
+        addSafetyValidation();
+    }
+    
+    /**
+     * Add validation to task forms
+     */
+    function addTaskValidation() {
+        // Task name validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'taskName') {
+                validateTaskName(e.target);
+            }
+        });
+        
+        // Task description validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'taskDesc') {
+                validateTaskDescription(e.target);
+            }
+        });
+        
+        // Task due date validation
+        document.addEventListener('change', function(e) {
+            if (e.target.id === 'taskDue') {
+                validateTaskDueDate(e.target);
+            }
+        });
+        
+        // Task assignee validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'taskAssignee') {
+                validateTaskAssignee(e.target);
+            }
+        });
+    }
+    
+    /**
+     * Validate task name
+     */
+    function validateTaskName(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'taskName-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Task name is required');
+            return false;
+        }
+        
+        if (value.length < 2) {
+            showValidationError(inputElement, errorId, 'Task name must be at least 2 characters long');
+            return false;
+        }
+        
+        if (value.length > 100) {
+            showValidationError(inputElement, errorId, 'Task name must be less than 100 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate task description
+     */
+    function validateTaskDescription(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'taskDesc-error';
+        
+        removeValidationError(errorId);
+        
+        if (value && value.length > 500) {
+            showValidationError(inputElement, errorId, 'Description must be less than 500 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate task due date
+     */
+    function validateTaskDueDate(inputElement) {
+        const value = inputElement.value;
+        const errorId = 'taskDue-error';
+        
+        removeValidationError(errorId);
+        
+        if (value) {
+            const dueDate = new Date(value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (dueDate < today) {
+                showValidationError(inputElement, errorId, 'Due date cannot be in the past');
+                return false;
+            }
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate task assignee
+     */
+    function validateTaskAssignee(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'taskAssignee-error';
+        
+        removeValidationError(errorId);
+        
+        if (value && value.length > 50) {
+            showValidationError(inputElement, errorId, 'Assignee name must be less than 50 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Add validation to report forms
+     */
+    function addReportValidation() {
+        // Report date validation
+        document.addEventListener('change', function(e) {
+            if (e.target.id === 'reportDate') {
+                validateReportDate(e.target);
+            }
+        });
+        
+        // Report author validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'reportAuthor') {
+                validateReportAuthor(e.target);
+            }
+        });
+        
+        // Report summary validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'reportSummary') {
+                validateReportSummary(e.target);
+            }
+        });
+        
+        // Report details validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'reportDetails') {
+                validateReportDetails(e.target);
+            }
+        });
+    }
+    
+    /**
+     * Validate report date
+     */
+    function validateReportDate(inputElement) {
+        const value = inputElement.value;
+        const errorId = 'reportDate-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Report date is required');
+            return false;
+        }
+        
+        const reportDate = new Date(value);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        if (reportDate > today) {
+            showValidationError(inputElement, errorId, 'Report date cannot be in the future');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate report author
+     */
+    function validateReportAuthor(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'reportAuthor-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Author is required');
+            return false;
+        }
+        
+        if (value.length < 2) {
+            showValidationError(inputElement, errorId, 'Author name must be at least 2 characters long');
+            return false;
+        }
+        
+        if (value.length > 50) {
+            showValidationError(inputElement, errorId, 'Author name must be less than 50 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate report summary
+     */
+    function validateReportSummary(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'reportSummary-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Summary is required');
+            return false;
+        }
+        
+        if (value.length < 10) {
+            showValidationError(inputElement, errorId, 'Summary must be at least 10 characters long');
+            return false;
+        }
+        
+        if (value.length > 200) {
+            showValidationError(inputElement, errorId, 'Summary must be less than 200 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate report details
+     */
+    function validateReportDetails(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'reportDetails-error';
+        
+        removeValidationError(errorId);
+        
+        if (value && value.length > 1000) {
+            showValidationError(inputElement, errorId, 'Details must be less than 1000 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Add validation to issue forms
+     */
+    function addIssueValidation() {
+        // Issue title validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'issueTitle') {
+                validateIssueTitle(e.target);
+            }
+        });
+        
+        // Issue reported by validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'issueReportedBy') {
+                validateIssueReportedBy(e.target);
+            }
+        });
+        
+        // Issue description validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'issueDesc') {
+                validateIssueDescription(e.target);
+            }
+        });
+    }
+    
+    /**
+     * Validate issue title
+     */
+    function validateIssueTitle(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'issueTitle-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Issue title is required');
+            return false;
+        }
+        
+        if (value.length < 5) {
+            showValidationError(inputElement, errorId, 'Issue title must be at least 5 characters long');
+            return false;
+        }
+        
+        if (value.length > 100) {
+            showValidationError(inputElement, errorId, 'Issue title must be less than 100 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate issue reported by
+     */
+    function validateIssueReportedBy(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'issueReportedBy-error';
+        
+        removeValidationError(errorId);
+        
+        if (value && value.length > 50) {
+            showValidationError(inputElement, errorId, 'Reporter name must be less than 50 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate issue description
+     */
+    function validateIssueDescription(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'issueDesc-error';
+        
+        removeValidationError(errorId);
+        
+        if (value && value.length > 500) {
+            showValidationError(inputElement, errorId, 'Description must be less than 500 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Add validation to safety forms
+     */
+    function addSafetyValidation() {
+        // Safety date validation
+        document.addEventListener('change', function(e) {
+            if (e.target.id === 'safetyDate') {
+                validateSafetyDate(e.target);
+            }
+        });
+        
+        // Safety description validation
+        document.addEventListener('input', function(e) {
+            if (e.target.id === 'safetyDesc') {
+                validateSafetyDescription(e.target);
+            }
+        });
+    }
+    
+    /**
+     * Validate safety date
+     */
+    function validateSafetyDate(inputElement) {
+        const value = inputElement.value;
+        const errorId = 'safetyDate-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Safety date is required');
+            return false;
+        }
+        
+        const safetyDate = new Date(value);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        if (safetyDate > today) {
+            showValidationError(inputElement, errorId, 'Safety date cannot be in the future');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Validate safety description
+     */
+    function validateSafetyDescription(inputElement) {
+        const value = inputElement.value.trim();
+        const errorId = 'safetyDesc-error';
+        
+        removeValidationError(errorId);
+        
+        if (!value) {
+            showValidationError(inputElement, errorId, 'Description is required');
+            return false;
+        }
+        
+        if (value.length < 10) {
+            showValidationError(inputElement, errorId, 'Description must be at least 10 characters long');
+            return false;
+        }
+        
+        if (value.length > 500) {
+            showValidationError(inputElement, errorId, 'Description must be less than 500 characters');
+            return false;
+        }
+        
+        inputElement.classList.remove('is-invalid');
+        inputElement.classList.add('is-valid');
+        return true;
+    }
+    
+    /**
+     * Show validation error
+     */
+    function showValidationError(inputElement, errorId, message) {
+        inputElement.classList.remove('is-valid');
+        inputElement.classList.add('is-invalid');
+        
+        // Create error message element if it doesn't exist
+        let errorElement = document.getElementById(errorId);
+        if (!errorElement) {
+            errorElement = document.createElement('div');
+            errorElement.id = errorId;
+            errorElement.className = 'invalid-feedback';
+            inputElement.parentNode.appendChild(errorElement);
+        }
+        
+        errorElement.textContent = message;
+    }
+    
+    /**
+     * Remove validation error
+     */
+    function removeValidationError(errorId) {
+        const errorElement = document.getElementById(errorId);
+        if (errorElement) {
+            errorElement.remove();
+        }
+    }
+    
+    /**
+     * Validate entire form based on current entity
+     */
+    function validateForm() {
+        let isValid = true;
+        
+        if (currentEntity === 'tasks') {
+            const taskName = document.getElementById('taskName');
+            const taskDesc = document.getElementById('taskDesc');
+            const taskDue = document.getElementById('taskDue');
+            const taskAssignee = document.getElementById('taskAssignee');
+            
+            if (taskName && !validateTaskName(taskName)) isValid = false;
+            if (taskDesc && !validateTaskDescription(taskDesc)) isValid = false;
+            if (taskDue && !validateTaskDueDate(taskDue)) isValid = false;
+            if (taskAssignee && !validateTaskAssignee(taskAssignee)) isValid = false;
+            
+        } else if (currentEntity === 'reports') {
+            const reportDate = document.getElementById('reportDate');
+            const reportAuthor = document.getElementById('reportAuthor');
+            const reportSummary = document.getElementById('reportSummary');
+            const reportDetails = document.getElementById('reportDetails');
+            
+            if (reportDate && !validateReportDate(reportDate)) isValid = false;
+            if (reportAuthor && !validateReportAuthor(reportAuthor)) isValid = false;
+            if (reportSummary && !validateReportSummary(reportSummary)) isValid = false;
+            if (reportDetails && !validateReportDetails(reportDetails)) isValid = false;
+            
+        } else if (currentEntity === 'issues') {
+            const issueTitle = document.getElementById('issueTitle');
+            const issueReportedBy = document.getElementById('issueReportedBy');
+            const issueDesc = document.getElementById('issueDesc');
+            
+            if (issueTitle && !validateIssueTitle(issueTitle)) isValid = false;
+            if (issueReportedBy && !validateIssueReportedBy(issueReportedBy)) isValid = false;
+            if (issueDesc && !validateIssueDescription(issueDesc)) isValid = false;
+            
+        } else if (currentEntity === 'safety') {
+            const safetyDate = document.getElementById('safetyDate');
+            const safetyDesc = document.getElementById('safetyDesc');
+            
+            if (safetyDate && !validateSafetyDate(safetyDate)) isValid = false;
+            if (safetyDesc && !validateSafetyDescription(safetyDesc)) isValid = false;
+        }
+        
+        return isValid;
+    }
+    
+    // Initialize the page
+    window.onload = function() {
+        // User profile loading is handled by common.js
+        loadTasks();
+        loadReports();
+        loadIssues();
+        loadSafety();
+        showDashboardStats();
+        
+        // Initialize validation
+        initializeValidation();
+    };
+</script>
+</body>
+</html>

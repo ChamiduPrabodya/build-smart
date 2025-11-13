@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuildSmart - Login</title>
+    <meta name="theme-color" content="#031230">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #1359F3;
+            --dark-blue: #031230;
+            --text-gray: #323232;
+            --light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image:
+
+                    url('/images/architecture-building.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            overflow: hidden;
+        }
+
+
+        /* Card container */
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(19, 89, 243, 0.25);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .login-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: white;
+            text-align: center;
+            padding: 2.5rem 2rem 2rem;
+            position: relative;
+        }
+
+        .login-header h3 {
+            font-weight: 600;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-header p {
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 2;
+            opacity: 0.9;
+        }
+
+        /* Body */
+        .login-body {
+            padding: 2.5rem 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .input-group-text {
+            background: var(--light-gray);
+            border: 2px solid #e9ecef;
+            border-right: none;
+            border-radius: 12px 0 0 12px;
+            color: #6c757d;
+            padding: 1rem;
+        }
+
+        .form-control {
+            border: 2px solid #e9ecef;
+            border-radius: 0 12px 12px 0;
+            padding: 1rem;
+            background: var(--light-gray);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            background: white;
+            box-shadow: 0 0 0 0.25rem rgba(19, 89, 243, 0.15);
+        }
+
+        /* Password toggle */
+        .toggle-password {
+            border-left: none;
+            background: var(--light-gray);
+            cursor: pointer;
+        }
+
+        /* Login button */
+        .btn-login {
+            width: 100%;
+            background: var(--primary-blue);
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 0.8rem;
+            transition: 0.2s ease-in-out;
+        }
+
+        .btn-login:hover {
+            background: #0f4ecf;
+            box-shadow: 0 4px 12px rgba(19, 89, 243, 0.3);
+        }
+
+        /* Error message */
+        .error-message {
+            display: none;
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            text-align: center;
+            background: #ffe5e5;
+            border-radius: 8px;
+            padding: 0.6rem;
+        }
+
+        /* Footer */
+        .login-footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+            padding: 1rem 0 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<div class="login-card">
+    <div class="login-header">
+        <h3><i class="bi bi-building me-2"></i>BuildSmart</h3>
+        <p class="mb-0">Construction Management System</p>
+    </div>
+
+    <div class="login-body">
+        <form action="/login" method="post">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                    <span class="input-group-text toggle-password" onclick="togglePassword()">
+                            <i class="bi bi-eye" id="toggleIcon"></i>
+                        </span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-login">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Login
+            </button>
+
+            <div id="errorMessage" class="error-message">
+                Invalid username or password. Please try again.
+            </div>
+        </form>
+    </div>
+
+    <div class="login-footer">
+        © 2025 BuildSmart. All rights reserved.
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Toggle password visibility
+    function togglePassword() {
+        const pass = document.getElementById("password");
+        const icon = document.getElementById("toggleIcon");
+        if (pass.type === "password") {
+            pass.type = "text";
+            icon.classList.replace("bi-eye", "bi-eye-slash");
+        } else {
+            pass.type = "password";
+            icon.classList.replace("bi-eye-slash", "bi-eye");
+        }
+    }
+
+    // Show inline error if login failed
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('error') === 'true') {
+        document.getElementById('errorMessage').style.display = 'block';
+    }
+    if (urlParams.get('logout') === 'true') {
+        const msg = document.getElementById('errorMessage');
+        msg.textContent = 'You have been successfully logged out.';
+        msg.style.display = 'block';
+        msg.style.color = '#198754';
+        msg.style.background = '#e6ffea';
+    }
+</script>
+</body>
+</html>
